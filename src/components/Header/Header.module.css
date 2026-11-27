@@ -1,0 +1,159 @@
+.header {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  height: var(--header-height);
+  background: rgba(10,10,11,0.8);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid transparent;
+  transition: all var(--transition-slow);
+}
+.header.scrolled {
+  background: rgba(10,10,11,0.95);
+  border-bottom-color: var(--border-subtle);
+}
+.inner {
+  display: flex; align-items: center; height: 100%; gap: var(--space-xl);
+}
+
+/* Logo */
+.logo {
+  display: flex; align-items: center; gap: 10px;
+  flex-shrink: 0;
+}
+.wordmark {
+  font-size: 17px; font-weight: 800; letter-spacing: 1px;
+  font-family: var(--font-display);
+  color: var(--text-primary);
+}
+
+/* Nav */
+.nav {
+  display: flex; align-items: center; gap: 2px;
+  flex: 1;
+}
+@media (max-width: 1024px) { .nav { display: none; } }
+
+.navItem { position: relative; }
+.navLink {
+  display: flex; align-items: center; gap: 4px;
+  padding: 6px 12px; border-radius: var(--radius-sm);
+  font-size: 14px; font-weight: 500; color: var(--text-secondary);
+  transition: all var(--transition);
+}
+.navLink:hover, .navLink.active { color: var(--text-primary); background: var(--bg-hover); }
+.chevron { transition: transform var(--transition); }
+.navItem:hover .chevron { transform: rotate(180deg); }
+
+/* Dropdown */
+.dropdown {
+  position: absolute; top: calc(100% + 8px); left: 0;
+  background: var(--bg-elevated); border: 1px solid var(--border-default);
+  border-radius: var(--radius-md); padding: 6px; min-width: 180px;
+  box-shadow: var(--shadow-lg);
+  animation: fadeIn 0.15s ease;
+}
+.dropdownItem {
+  display: block; padding: 9px 12px; border-radius: var(--radius-sm);
+  font-size: 14px; color: var(--text-secondary);
+  transition: all var(--transition);
+}
+.dropdownItem:hover { color: var(--text-primary); background: var(--bg-hover); }
+
+/* Actions */
+.actions { display: flex; align-items: center; gap: 4px; margin-left: auto; }
+.actionBtn {
+  position: relative;
+  display: flex; align-items: center; justify-content: center;
+  width: 38px; height: 38px; border-radius: var(--radius-sm);
+  color: var(--text-secondary); transition: all var(--transition);
+}
+.actionBtn:hover { color: var(--text-primary); background: var(--bg-hover); }
+.badge {
+  position: absolute; top: 4px; right: 4px;
+  min-width: 16px; height: 16px; padding: 0 4px;
+  background: var(--accent); color: white;
+  font-size: 10px; font-weight: 700; border-radius: var(--radius-full);
+  display: flex; align-items: center; justify-content: center;
+}
+.menuBtn {
+  display: none;
+  align-items: center; justify-content: center;
+  width: 38px; height: 38px; border-radius: var(--radius-sm);
+  color: var(--text-secondary); transition: all var(--transition);
+}
+.menuBtn:hover { color: var(--text-primary); background: var(--bg-hover); }
+@media (max-width: 1024px) { .menuBtn { display: flex; } }
+
+/* Search overlay */
+.searchOverlay {
+  position: absolute; top: 100%; left: 0; right: 0;
+  background: var(--bg-surface); border-bottom: 1px solid var(--border-default);
+  box-shadow: var(--shadow-lg);
+  animation: fadeIn 0.15s ease;
+}
+.searchInner { padding: 16px 0; }
+.searchForm {
+  display: flex; align-items: center; gap: 12px;
+  background: var(--bg-elevated); border: 1px solid var(--border-default);
+  border-radius: var(--radius-md); padding: 0 14px;
+  transition: border-color var(--transition);
+}
+.searchForm:focus-within { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-dim); }
+.searchIcon { color: var(--text-muted); flex-shrink: 0; }
+.searchInput {
+  flex: 1; padding: 12px 0; background: none; border: none; outline: none;
+  color: var(--text-primary); font-size: 15px; font-family: var(--font-sans);
+}
+.searchInput::placeholder { color: var(--text-muted); }
+.searchClose {
+  color: var(--text-muted); padding: 4px; border-radius: var(--radius-sm);
+  transition: color var(--transition);
+}
+.searchClose:hover { color: var(--text-primary); }
+.searchResults {
+  margin-top: 10px; background: var(--bg-elevated); border: 1px solid var(--border-default);
+  border-radius: var(--radius-md); overflow: hidden;
+}
+.searchResultItem {
+  display: flex; align-items: center; gap: 12px; padding: 12px 14px;
+  transition: background var(--transition);
+}
+.searchResultItem:hover { background: var(--bg-hover); }
+.searchResultIcon {
+  width: 32px; height: 32px; border-radius: var(--radius-sm);
+  background: var(--accent-dim); color: var(--accent);
+  display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+}
+.searchResultName { font-size: 14px; font-weight: 600; display: block; }
+.searchResultMeta { font-size: 12px; color: var(--text-muted); }
+.searchViewAll {
+  display: block; padding: 10px 14px; font-size: 13px; color: var(--accent);
+  border-top: 1px solid var(--border-subtle); text-align: center;
+  transition: background var(--transition);
+}
+.searchViewAll:hover { background: var(--bg-hover); }
+.searchEmpty { padding: 16px; text-align: center; color: var(--text-muted); font-size: 14px; }
+
+/* Mobile menu */
+.mobileMenu {
+  display: block; position: absolute; top: 100%; left: 0; right: 0;
+  background: var(--bg-surface); border-bottom: 1px solid var(--border-default);
+  box-shadow: var(--shadow-lg); padding: 16px 0; padding-bottom: 24px;
+  animation: fadeUp 0.2s ease;
+}
+@media (min-width: 1025px) { .mobileMenu { display: none; } }
+.mobileNavLink {
+  display: block; padding: 13px 24px;
+  font-size: 16px; font-weight: 500; color: var(--text-secondary);
+  transition: all var(--transition);
+}
+.mobileNavLink:hover { color: var(--text-primary); background: var(--bg-hover); }
+.mobileDivider { height: 1px; background: var(--border-subtle); margin: 12px 24px; }
+.mobileActions { padding: 0 16px; display: flex; gap: 8px; }
+.mobileActionLink {
+  display: flex; align-items: center; gap: 8px; padding: 10px 16px;
+  border-radius: var(--radius-md); background: var(--bg-elevated);
+  font-size: 14px; color: var(--text-secondary); flex: 1; justify-content: center;
+  border: 1px solid var(--border-subtle); transition: all var(--transition);
+}
+.mobileActionLink:hover { color: var(--text-primary); border-color: var(--border-default); }

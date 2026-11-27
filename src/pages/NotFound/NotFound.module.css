@@ -1,0 +1,12 @@
+.wrap {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  text-align: center; min-height: 60vh; padding: 60px 24px; gap: 12px;
+}
+.code {
+  font-size: 96px; font-weight: 900; letter-spacing: -4px;
+  color: var(--bg-muted); font-family: var(--font-display);
+  line-height: 1;
+}
+.title { font-size: 28px; font-weight: 800; }
+.desc { font-size: 15px; color: var(--text-muted); margin-bottom: 8px; }
+.actions { display: flex; gap: 10px; }

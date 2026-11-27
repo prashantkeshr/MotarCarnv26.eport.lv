@@ -1,0 +1,38 @@
+.hero {
+  background: var(--bg-surface); border-bottom: 1px solid var(--border-subtle); padding: 36px 0 28px;
+}
+.heroTitle { font-size: 32px; font-weight: 800; letter-spacing: -0.5px; margin-bottom: 6px; }
+.heroDesc { font-size: 14px; color: var(--text-muted); }
+.filterRow { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 28px; }
+.grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+@media (max-width: 768px) { .grid { grid-template-columns: 1fr; } }
+.card {
+  display: flex; flex-direction: column; gap: 10px; padding: 22px;
+  background: var(--bg-card); border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg); transition: all var(--transition-slow);
+}
+.card:hover { border-color: var(--border-default); transform: translateY(-2px); }
+.cardMeta { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.readTime { font-size: 11px; color: var(--text-muted); display: flex; align-items: center; gap: 4px; }
+.title { font-size: 17px; font-weight: 700; line-height: 1.4; color: var(--text-primary); }
+.desc { font-size: 13px; color: var(--text-muted); line-height: 1.6; flex: 1; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.cardFooter { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 4px; }
+.date { font-size: 12px; color: var(--text-disabled); }
+.readLink { font-size: 13px; font-weight: 600; color: var(--accent); display: flex; align-items: center; gap: 4px; }
+
+.detailHero { background: var(--bg-surface); border-bottom: 1px solid var(--border-subtle); padding: 36px 0; }
+.breadcrumb { display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--text-muted); margin-bottom: 16px; }
+.breadcrumb a { color: var(--text-muted); transition: color var(--transition); }
+.breadcrumb a:hover { color: var(--text-primary); }
+.guideMeta { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+.detailTitle { font-size: 36px; font-weight: 800; letter-spacing: -0.5px; margin-bottom: 10px; line-height: 1.2; }
+.detailDesc { font-size: 16px; color: var(--text-secondary); line-height: 1.7; margin-bottom: 10px; }
+.articleBody { font-size: 16px; line-height: 1.8; color: var(--text-secondary); }
+.comingSoon {
+  display: flex; flex-direction: column; align-items: center; gap: 12px;
+  padding: 48px; text-align: center; background: var(--bg-elevated);
+  border: 1px dashed var(--border-default); border-radius: var(--radius-lg); margin-top: 32px;
+  color: var(--text-muted);
+}
+.comingSoon h3 { font-size: 18px; font-weight: 700; color: var(--text-primary); }
+.comingSoon p { font-size: 14px; }

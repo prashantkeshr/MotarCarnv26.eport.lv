@@ -1,0 +1,54 @@
+.hero {
+  background: var(--bg-surface); border-bottom: 1px solid var(--border-subtle); padding: 36px 0 28px;
+}
+.heroTitle { font-size: 32px; font-weight: 800; letter-spacing: -0.5px; margin-bottom: 6px; }
+.heroDesc { font-size: 14px; color: var(--text-muted); margin-bottom: 16px; }
+
+.progress {
+  display: flex; align-items: center; gap: 0; margin-bottom: 40px;
+  max-width: 600px;
+}
+.progressStep {
+  display: flex; align-items: center; gap: 10px; flex: 1;
+  position: relative;
+}
+.progressStep:not(:last-child)::after {
+  content: ''; position: absolute; left: calc(16px + 10px); right: 10px;
+  top: 15px; height: 2px; background: var(--border-default);
+}
+.progressDot {
+  width: 32px; height: 32px; border-radius: var(--radius-full);
+  background: var(--bg-elevated); border: 2px solid var(--border-default);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 12px; font-weight: 700; color: var(--text-muted);
+  flex-shrink: 0; z-index: 1;
+  transition: all var(--transition-slow);
+}
+.done { background: var(--accent-dim); border-color: var(--accent); color: var(--accent); }
+.active { background: var(--accent); border-color: var(--accent); color: white; box-shadow: var(--shadow-accent); }
+.progressLabel { font-size: 12px; color: var(--text-muted); font-weight: 500; }
+.progressLabelActive { color: var(--text-primary); font-weight: 700; }
+
+.questionCard {
+  max-width: 600px; padding: 32px; background: var(--bg-card); border: 1px solid var(--border-default);
+  border-radius: var(--radius-xl); animation: fadeUp 0.25s ease;
+}
+.question { font-size: 24px; font-weight: 800; margin-bottom: 24px; }
+.options { display: flex; flex-direction: column; gap: 10px; }
+.option {
+  display: flex; align-items: center; gap: 12px; padding: 14px 18px;
+  background: var(--bg-elevated); border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md); text-align: left; width: 100%;
+  transition: all var(--transition); position: relative;
+}
+.option:hover { border-color: var(--border-default); background: var(--bg-hover); }
+.optionActive { border-color: var(--accent) !important; background: var(--accent-dim) !important; }
+.optionLabel { font-size: 15px; font-weight: 600; flex: 1; }
+.optionDesc { font-size: 13px; color: var(--text-muted); }
+.optionCheck {
+  color: var(--accent); font-size: 16px; font-weight: 800; flex-shrink: 0;
+}
+.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+@media (max-width: 1024px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 600px) { .grid { grid-template-columns: 1fr; } }
+.noResults { text-align: center; padding: 60px 20px; }

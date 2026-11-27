@@ -1,0 +1,74 @@
+[
+  {
+    "id": "first-car-buying-guide-india",
+    "slug": "first-car-buying-guide-india",
+    "title": "Complete First-Car Buying Guide for India 2024",
+    "description": "Everything you need to know before buying your first car in India — from budgeting and choosing the right type to negotiating and understanding on-road costs.",
+    "category": "Buying Guide",
+    "market": "IN",
+    "readTime": 12,
+    "date": "2024-10-15",
+    "featured": true,
+    "content": "Buying your first car is an exciting milestone. This guide walks you through every step of the process in India."
+  },
+  {
+    "id": "ev-buying-guide-india-2024",
+    "slug": "ev-buying-guide-india-2024",
+    "title": "Electric Vehicle Buying Guide for India 2024",
+    "description": "Should you buy an EV in India? This comprehensive guide covers range, charging infrastructure, government subsidies, ownership costs and the best EVs available.",
+    "category": "EV Guide",
+    "market": "IN",
+    "readTime": 15,
+    "date": "2024-11-01",
+    "featured": true,
+    "content": "Electric vehicles are becoming increasingly practical in India. Here is what you need to know."
+  },
+  {
+    "id": "suv-vs-sedan-india",
+    "slug": "suv-vs-sedan-india",
+    "title": "SUV vs Sedan — Which is Right for You in India?",
+    "description": "A detailed comparison of SUVs and sedans for Indian road conditions, urban commuting, highway driving and family use.",
+    "category": "Comparison",
+    "market": "IN",
+    "readTime": 8,
+    "date": "2024-09-20",
+    "featured": false,
+    "content": "Both SUVs and sedans have their place in the Indian market. Let us break down the pros and cons."
+  },
+  {
+    "id": "diesel-vs-petrol-cng-india",
+    "slug": "diesel-vs-petrol-cng-india",
+    "title": "Petrol vs Diesel vs CNG — Which Fuel is Best for You?",
+    "description": "An objective analysis of petrol, diesel and CNG fuel types for Indian buyers, covering running costs, maintenance, performance and long-term value.",
+    "category": "Buying Guide",
+    "market": "IN",
+    "readTime": 10,
+    "date": "2024-08-05",
+    "featured": false,
+    "content": "Fuel type is one of the most important buying decisions. Here is a comprehensive breakdown."
+  },
+  {
+    "id": "adas-explained",
+    "slug": "adas-explained",
+    "title": "ADAS Explained — Advanced Driver Assistance Systems in Modern Cars",
+    "description": "What is ADAS? This guide explains every driver assistance technology — from lane keep assist to automatic emergency braking — in plain language.",
+    "category": "Technology",
+    "market": null,
+    "readTime": 11,
+    "date": "2024-07-10",
+    "featured": true,
+    "content": "Advanced Driver Assistance Systems are becoming standard in modern vehicles. Here is how they work."
+  },
+  {
+    "id": "how-to-read-ncap-ratings",
+    "slug": "how-to-read-ncap-ratings",
+    "title": "Understanding Car Safety — How to Read NCAP Ratings",
+    "description": "A plain-language guide to understanding Global NCAP, Bharat NCAP, Euro NCAP and NHTSA safety ratings and what they mean for you.",
+    "category": "Safety",
+    "market": null,
+    "readTime": 7,
+    "date": "2024-06-18",
+    "featured": false,
+    "content": "Safety ratings are crucial when choosing a vehicle. This guide explains how to interpret them."
+  }
+]

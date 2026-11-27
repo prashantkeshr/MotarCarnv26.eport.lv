@@ -1,0 +1,50 @@
+.hero {
+  background: var(--bg-surface); border-bottom: 1px solid var(--border-subtle); padding: 36px 0 28px;
+}
+.heroTitle { font-size: 32px; font-weight: 800; letter-spacing: -0.5px; margin-bottom: 6px; }
+.heroDesc { font-size: 14px; color: var(--text-muted); margin-bottom: 20px; }
+.searchRow { margin-bottom: 16px; }
+.searchWrap {
+  display: flex; align-items: center; gap: 10px;
+  background: var(--bg-elevated); border: 1px solid var(--border-default);
+  border-radius: var(--radius-md); padding: 0 14px; max-width: 400px;
+}
+.searchWrap:focus-within { border-color: var(--accent); }
+.searchIcon { color: var(--text-muted); flex-shrink: 0; }
+.searchInput {
+  flex: 1; padding: 11px 0; background: none; border: none; outline: none;
+  color: var(--text-primary); font-size: 14px; font-family: var(--font-sans);
+}
+.searchInput::placeholder { color: var(--text-muted); }
+.filterRow { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.resultCount { font-size: 13px; color: var(--text-muted); margin-bottom: 20px; }
+.grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px;
+}
+@media (max-width: 1024px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 600px) { .grid { grid-template-columns: 1fr; } }
+
+.card {
+  display: flex; flex-direction: column; gap: 10px;
+  padding: 20px; background: var(--bg-card); border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg); transition: all var(--transition-slow);
+}
+.card:hover { border-color: var(--border-default); transform: translateY(-2px); box-shadow: var(--shadow-md); }
+.cardHeader { display: flex; align-items: flex-start; gap: 12px; }
+.brandIcon {
+  width: 48px; height: 48px; border-radius: var(--radius-md);
+  background: var(--accent-dim); color: var(--accent);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 14px; font-weight: 800; letter-spacing: 1px; flex-shrink: 0;
+}
+.cardMeta { flex: 1; display: flex; flex-direction: column; gap: 2px; }
+.country { font-size: 12px; font-weight: 600; color: var(--text-secondary); }
+.founded { font-size: 11px; color: var(--text-muted); }
+.brandName { font-size: 18px; font-weight: 800; color: var(--text-primary); }
+.description {
+  font-size: 13px; color: var(--text-muted); line-height: 1.6; flex: 1;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+.cardFooter { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.categories { display: flex; gap: 6px; flex-wrap: wrap; }
+.vehicleCount { font-size: 12px; color: var(--text-muted); font-weight: 500; white-space: nowrap; }
