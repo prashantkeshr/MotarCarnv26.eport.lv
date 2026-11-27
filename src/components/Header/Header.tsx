@@ -26,7 +26,12 @@ const NAV_LINKS = [
   { label: 'Compare', href: '/compare', children: null },
   { label: 'Car Finder', href: '/finder', children: null },
   { label: 'Electric', href: '/electric', children: null },
-  { label: 'Guides', href: '/guides', children: null },
+  { label: 'Explore', href: '/guides', children: [
+    { label: 'Buying Guides', href: '/guides' },
+    { label: 'Knowledge Base', href: '/knowledge' },
+    { label: 'Markets', href: '/markets' },
+    { label: 'Calculators', href: '/calculators' },
+  ]},
 ]
 
 export default function Header() {

@@ -10,16 +10,16 @@ const LINKS = {
     { label: 'Compare', href: '/compare' },
   ],
   Markets: [
-    { label: 'India', href: '/cars?market=IN' },
-    { label: 'USA', href: '/cars?market=US' },
-    { label: 'Germany', href: '/cars?market=DE' },
-    { label: 'UK', href: '/cars?market=UK' },
+    { label: 'All Markets', href: '/markets' },
+    { label: 'India 🇮🇳', href: '/markets' },
+    { label: 'USA 🇺🇸', href: '/markets' },
+    { label: 'Germany 🇩🇪', href: '/markets' },
   ],
   Resources: [
     { label: 'Buying Guides', href: '/guides' },
-    { label: 'EV Guides', href: '/guides?category=EV+Guide' },
-    { label: 'Technology', href: '/knowledge' },
-    { label: 'Safety Ratings', href: '/guides/how-to-read-ncap-ratings' },
+    { label: 'Knowledge Base', href: '/knowledge' },
+    { label: 'EV Explorer', href: '/electric' },
+    { label: 'Calculators', href: '/calculators' },
   ],
   About: [
     { label: 'About MOTORYX', href: '/about' },

@@ -1,0 +1,174 @@
+.hero {
+  background: linear-gradient(180deg, var(--bg-elevated) 0%, var(--bg-surface) 100%);
+  padding: 60px 0 48px;
+  border-bottom: 1px solid var(--border-subtle);
+  text-align: center;
+}
+.heroTitle {
+  font-size: clamp(2rem, 5vw, 3rem);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  color: var(--text-primary);
+  margin: 0 0 16px;
+}
+.heroDesc {
+  font-size: 1.05rem;
+  color: var(--text-secondary);
+  max-width: 480px;
+  margin: 0 auto;
+  line-height: 1.65;
+}
+
+.selectorWrap {
+  background: var(--bg-surface);
+  border-bottom: 1px solid var(--border-subtle);
+  padding: 16px 0;
+  position: sticky;
+  top: 56px;
+  z-index: 10;
+}
+.selector {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.selector::-webkit-scrollbar { display: none; }
+
+.marketBtn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border-radius: 8px;
+  border: 1px solid var(--border-subtle);
+  background: none;
+  cursor: pointer;
+  color: var(--text-secondary);
+  font-size: 0.875rem;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: all 0.15s;
+}
+.marketBtn:hover {
+  border-color: var(--border-default);
+  color: var(--text-primary);
+}
+.marketBtnActive {
+  border-color: var(--market-color, var(--accent));
+  background: color-mix(in srgb, var(--market-color, var(--accent)) 10%, transparent);
+  color: var(--market-color, var(--accent));
+}
+
+.marketFlag { font-size: 1.1rem; }
+.marketName { font-size: 0.875rem; }
+
+.marketCard {
+  background: var(--bg-surface);
+  border: 1px solid color-mix(in srgb, var(--market-color, var(--accent)) 25%, var(--border-subtle));
+  border-radius: 16px;
+  padding: 28px;
+  position: relative;
+  overflow: hidden;
+}
+.marketCard::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--market-color, var(--accent)), transparent);
+}
+
+.marketCardHeader {
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+  margin-bottom: 24px;
+}
+.marketFlagLg { font-size: 2.5rem; flex-shrink: 0; }
+.marketCardName {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  margin: 0 0 8px;
+}
+.marketCardDesc {
+  font-size: 0.875rem;
+  line-height: 1.65;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+.marketMeta {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding-top: 20px;
+  border-top: 1px solid var(--border-subtle);
+  margin-bottom: 16px;
+}
+.metaItem { }
+.metaLabel {
+  display: block;
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 2px;
+}
+.metaValue {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+.metaDivider {
+  width: 1px;
+  height: 32px;
+  background: var(--border-default);
+  opacity: 0.4;
+}
+
+.segments {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.vehiclesSectionTitle {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 0 0 20px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.vehiclesCount {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  font-weight: 400;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 20px;
+}
+
+.empty {
+  text-align: center;
+  padding: 60px 0;
+  color: var(--text-secondary);
+}
+.emptyFlag { font-size: 3rem; margin-bottom: 16px; }
+
+@media (max-width: 640px) {
+  .marketCardHeader { flex-direction: column; gap: 12px; }
+  .marketMeta { gap: 12px; }
+  .metaDivider { display: none; }
+  .grid { grid-template-columns: 1fr; }
+}
