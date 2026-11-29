@@ -3,5 +3,5 @@ import { defineConfig } from 'vite'
 
 export default defineConfig({
   plugins: [react()],
-  base: '/MotarCarnv26.eport.lv/',
+  base: '/',
 })
