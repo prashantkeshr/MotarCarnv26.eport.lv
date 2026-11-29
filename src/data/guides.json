@@ -9,7 +9,70 @@
     "readTime": 12,
     "date": "2024-10-15",
     "featured": true,
-    "content": "Buying your first car is an exciting milestone. This guide walks you through every step of the process in India."
+    "content": "Buying your first car is an exciting milestone. This guide walks you through every step of the process in India.",
+    "sections": [
+      {
+        "heading": "Set a Realistic Budget",
+        "body": "Before you look at a single showroom, decide what you can actually afford. In India, the on-road price is 15–25% higher than the ex-showroom price due to road tax, registration, insurance, and accessories. Plan for monthly EMIs to stay under 15% of your take-home salary.",
+        "points": [
+          "On-road price = Ex-showroom + Road tax (varies by state) + RTO registration + Insurance (1st year comprehensive)",
+          "Road tax in Delhi is 4–10%; in Maharashtra it can be up to 12–13% for cars over ₹10L",
+          "Factor in ₹5,000–20,000 for accessories and ₹3,000–8,000/year for annual maintenance",
+          "A ₹8L ex-showroom car typically costs ₹9.5–10L on-road in most metros"
+        ]
+      },
+      {
+        "heading": "Choose the Right Body Type",
+        "body": "India's diverse road conditions mean body type matters more than it does in many markets. Consider your primary use case — city commuting, highway travel, or a mix of both.",
+        "points": [
+          "Hatchback: Best for city use, tight parking, budget buyers. 155mm+ ground clearance handles most city roads",
+          "Sedan: Prestige, highway comfort, better stability at speed. Needs 170mm+ clearance for rough roads",
+          "Compact SUV: Best all-rounder — combines city maneuverability with higher ground clearance (190–210mm)",
+          "MPV: Ideal for families of 6–7, excellent space efficiency per rupee"
+        ]
+      },
+      {
+        "heading": "Petrol, Diesel, or CNG?",
+        "body": "Fuel type significantly affects running costs and total ownership expense. The right choice depends on your annual mileage.",
+        "points": [
+          "Drive under 10,000 km/year → Petrol (lower acquisition cost, adequate efficiency)",
+          "Drive 15,000–25,000+ km/year → Diesel or CNG makes economic sense",
+          "CNG: Cheapest running cost but limited boot space and slower refuelling network",
+          "Avoid diesel if you live in Delhi NCR — CAQM has restrictions on older diesel vehicles"
+        ]
+      },
+      {
+        "heading": "New vs Pre-Owned",
+        "body": "A certified pre-owned (CPO) car from an authorized dealer can offer excellent value at 30–40% less than new. However, warranty terms, service history transparency, and hidden reconditioning costs must be verified carefully.",
+        "points": [
+          "Buy pre-owned only from OEM-certified programs (Maruti True Value, Hyundai H-Promise, Tata Assured) for warranty backing",
+          "Insist on the full service history and conduct an independent mechanical inspection",
+          "Check for flood damage, accident history via Carinfo or Vahaan portal",
+          "Cars under 3 years old with under 30,000 km are sweet-spot buys"
+        ]
+      },
+      {
+        "heading": "Negotiate Like a Pro",
+        "body": "Indian car dealerships have more flexibility than most buyers realize, especially toward month-end or quarter-end when sales targets loom.",
+        "points": [
+          "Corporate discounts, exchange bonuses, and loyalty bonuses are stackable — ask for all three",
+          "Avoid dealer-bundled insurance — it's typically 20–30% costlier than direct insurer quotes",
+          "Accessories like seat covers and mud flaps have 30–50% dealer margin — negotiate hard or buy aftermarket",
+          "Free extended warranty or first three services free are common month-end extras"
+        ]
+      },
+      {
+        "heading": "Test Drive Checklist",
+        "body": "A test drive is not a formality. Use it to evaluate NVH (noise, vibration, harshness), visibility, ergonomics, and performance on roads you will actually drive.",
+        "points": [
+          "Test on a speed-breaker — does the suspension feel solid or thud?",
+          "Check A/C cooling time — in Indian summers this matters enormously",
+          "Reverse parking with and without a camera to feel the rear visibility",
+          "Test the turbo lag (if applicable) in city stop-and-go traffic",
+          "Drive at highway speeds (80–100 km/h) if possible — listen for wind and road noise"
+        ]
+      }
+    ]
   },
   {
     "id": "ev-buying-guide-india-2024",
@@ -21,7 +84,70 @@
     "readTime": 15,
     "date": "2024-11-01",
     "featured": true,
-    "content": "Electric vehicles are becoming increasingly practical in India. Here is what you need to know."
+    "content": "Electric vehicles are becoming increasingly practical in India. Here is what you need to know.",
+    "sections": [
+      {
+        "heading": "Is India Ready for EVs in 2024?",
+        "body": "India's EV ecosystem has matured dramatically since 2021. The public charging network crossed 12,000 stations in 2024, Tata Power and Ather Grid lead metro coverage, and home charging has become the default for most EV owners.",
+        "points": [
+          "India has 12,000+ public EV charging stations as of 2024 (up from 1,640 in 2021)",
+          "Home charging on a 15A socket adds 10–15 km of range per hour — sufficient for overnight top-up",
+          "Fast charging (50kW DC) adds 80–100 km in 30 minutes at most highway stations",
+          "Tata, Nexon EV, MG, and Hyundai have the densest dealer charging networks"
+        ]
+      },
+      {
+        "heading": "Understanding EV Range",
+        "body": "Every EV's certified range is measured under ideal laboratory conditions. Real-world range is typically 20–30% lower depending on AC usage, traffic, speed, and terrain.",
+        "points": [
+          "MIDC (India's rating cycle) range is optimistic — reduce by 20–25% for realistic daily range",
+          "AC on full blast reduces range by 15–20% in Indian summer heat",
+          "City driving with regenerative braking can actually exceed the stated range",
+          "Cold weather is less of a concern in India compared to Europe or North America"
+        ]
+      },
+      {
+        "heading": "Government Subsidies and Incentives",
+        "body": "FAME II scheme, state EV policies, and income tax benefits make EVs significantly cheaper to own than the sticker price suggests. Several states offer registration fee waivers up to ₹1.5L.",
+        "points": [
+          "FAME II subsidy: up to ₹1.5L on EV cars meeting localization norms",
+          "Delhi: Road tax and registration fee waiver saving ₹60,000–1,50,000",
+          "Maharashtra, Gujarat, Rajasthan have their own state EV subsidies",
+          "Section 80EEB income tax deduction on interest paid for EV loans (up to ₹1.5L/year)",
+          "GST on EVs is 5% vs 28% (+cess) for petrol/diesel vehicles"
+        ]
+      },
+      {
+        "heading": "Total Cost of Ownership",
+        "body": "EVs cost more upfront but significantly less to run. The break-even vs a petrol equivalent varies from 2–5 years depending on annual mileage.",
+        "points": [
+          "Running cost: EVs cost ₹1–1.5 per km vs ₹5–7 per km for petrol at current rates",
+          "Service cost: EVs have ~40% fewer moving parts — no oil changes, no clutch, no exhaust",
+          "Battery replacement: Most EV batteries carry 8-year warranty; full replacement costs ₹3–5L",
+          "At 15,000 km/year, an EV saves ₹70,000–90,000 vs petrol over 5 years in running costs alone"
+        ]
+      },
+      {
+        "heading": "Best EVs Available in India 2024",
+        "body": "The Indian EV market has expanded significantly, with options from ₹10L (Tata Tiago EV) to ₹47L (Hyundai Ioniq 5). Here are the standout choices across segments.",
+        "points": [
+          "Budget (under ₹15L): Tata Tiago EV (315km range, most affordable 4-wheel EV)",
+          "Mid-range (₹15–25L): Tata Nexon EV (489km, 5-star NCAP, most popular), MG ZS EV",
+          "Premium (₹25–50L): Tata Punch EV, Hyundai Ioniq 5 (best charging speed at 220kW DC)",
+          "Upcoming: Maruti e Vitara, Hyundai Creta EV, Mahindra BE 6e (expected 2025)"
+        ]
+      },
+      {
+        "heading": "Common EV Concerns Answered",
+        "body": "Range anxiety, charging logistics, and resale value are the three biggest hesitations for Indian EV buyers. Here is an honest assessment of each.",
+        "points": [
+          "Range anxiety: Most urban drivers cover under 50 km/day — even a 300 km EV needs charging 1–2 times per week",
+          "Charging at night: 90% of EV owners charge at home overnight on a 15A socket — no special installation needed",
+          "Resale value: Tata EVs hold 60–65% value at 3 years, comparable to petrol equivalents",
+          "Apartment charging: Many RWAs now allow personal charging point installation — verify with your society first"
+        ]
+      }
+    ]
   },
   {
     "id": "suv-vs-sedan-india",
@@ -33,7 +159,68 @@
     "readTime": 8,
     "date": "2024-09-20",
     "featured": false,
-    "content": "Both SUVs and sedans have their place in the Indian market. Let us break down the pros and cons."
+    "content": "Both SUVs and sedans have their place in the Indian market. Let us break down the pros and cons.",
+    "sections": [
+      {
+        "heading": "Ground Clearance — India's Deciding Factor",
+        "body": "India's roads — from potholed city streets to waterlogged monsoon roads — make ground clearance a critical specification rather than a secondary concern. This is the single biggest practical difference between the two body types.",
+        "points": [
+          "Sedan ground clearance: 155–175mm (Honda City: 165mm, Maruti Dzire: 163mm)",
+          "Compact SUV ground clearance: 185–210mm (Tata Nexon: 208mm, Hyundai Creta: 190mm)",
+          "Recommended minimum for Indian roads: 170mm — sedans often scrape on poorly maintained urban roads",
+          "Highway highways are largely sedan-friendly; it is the last-mile city driving where sedans struggle"
+        ]
+      },
+      {
+        "heading": "City Commuting",
+        "body": "In dense urban traffic, a sedan's lower centre of gravity, lighter weight, and tighter turning radius give it an edge in handling agility. However, the height advantage of an SUV gives better road visibility.",
+        "points": [
+          "Sedan: 10–15% better city fuel efficiency than a similarly powered compact SUV",
+          "SUV: Seated height advantage gives better visibility over traffic — reduces driver fatigue in gridlock",
+          "Sedan: Smaller footprint makes tight parking spots more manageable",
+          "SUV: Higher seating position is preferred by many buyers — especially those coming from two-wheelers"
+        ]
+      },
+      {
+        "heading": "Highway Performance",
+        "body": "On long highway journeys, sedans generally deliver a more composed, planted ride at high speeds. The lower centre of gravity reduces body roll and the aerodynamic profile helps fuel efficiency.",
+        "points": [
+          "Sedans: More stable at 100–130 km/h, less affected by crosswinds",
+          "Sedans: 10–15% better highway fuel economy than comparably powered compact SUVs",
+          "SUVs: Higher ground clearance handles unexpected road damage and rough service road diversions better",
+          "SUVs: Command more respect from other drivers — particularly useful on two-lane highways"
+        ]
+      },
+      {
+        "heading": "Family Practicality",
+        "body": "For a 4-5 member Indian family, the SUV's cabin height, ease of ingress/egress, and larger boot typically tip the balance in its favour.",
+        "points": [
+          "SUV: Easier to get in and out for elderly family members — no need to 'drop into' the seat",
+          "Sedan: Boot capacity is comparable or higher (City: 506L vs Creta: 433L) but boot lip can be inconvenient",
+          "SUV: Rear seat headroom is 20–40mm more in most direct comparisons",
+          "SUV: Air quality in city traffic is better when seated higher (less tailpipe exhaust exposure)"
+        ]
+      },
+      {
+        "heading": "Total Cost of Ownership",
+        "body": "Sedans typically cost ₹1–3L less than a comparably equipped compact SUV from the same brand. Insurance premiums, tyre costs, and fuel add up differently over 5 years.",
+        "points": [
+          "Acquisition: Sedan saves ₹1–2.5L vs comparable compact SUV",
+          "Fuel over 5 years (12,000 km/year): Sedan saves ₹40,000–80,000",
+          "Tyres: SUV tyres cost 20–30% more and may need replacement sooner due to weight",
+          "Insurance: SUVs cost 10–15% more to insure due to higher IDV"
+        ]
+      },
+      {
+        "heading": "Our Verdict",
+        "body": "In India 2024, the compact SUV wins for most buyers. Ground clearance, commanding seating position, modern technology and strong resale value make it the more practical choice. However, if your city roads are well-maintained and you prioritize dynamics and fuel economy, a Honda City or Maruti Dzire remains an excellent, underrated choice.",
+        "points": [
+          "Choose SUV if: You have mixed road quality, an older family, or want better resale value",
+          "Choose Sedan if: You prioritize dynamics, fuel economy, and your roads are mostly good",
+          "Consider: Hyundai Verna — it bridges both worlds with a SUV-like 170mm clearance"
+        ]
+      }
+    ]
   },
   {
     "id": "diesel-vs-petrol-cng-india",
@@ -45,7 +232,70 @@
     "readTime": 10,
     "date": "2024-08-05",
     "featured": false,
-    "content": "Fuel type is one of the most important buying decisions. Here is a comprehensive breakdown."
+    "content": "Fuel type is one of the most important buying decisions. Here is a comprehensive breakdown.",
+    "sections": [
+      {
+        "heading": "Running Cost Comparison",
+        "body": "Fuel costs are the most important factor for high-mileage drivers. At 2024 fuel prices (Delhi), petrol is ~₹95/litre, diesel ~₹88/litre, and CNG ~₹75/kg. CNG delivers the lowest running cost per kilometre.",
+        "points": [
+          "Petrol: ₹5–7 per km (city), ₹4.5–6 per km (highway)",
+          "Diesel: ₹4.5–5.5 per km (city), ₹3.8–4.5 per km (highway)",
+          "CNG: ₹2.5–3.5 per km — cheapest by a significant margin",
+          "Break-even: Diesel over petrol at 15,000+ km/year; CNG over petrol at 12,000+ km/year"
+        ]
+      },
+      {
+        "heading": "Upfront Cost Difference",
+        "body": "Diesel and CNG variants carry a premium over their petrol equivalents. This premium must be recovered through lower running costs.",
+        "points": [
+          "Diesel premium over petrol: ₹1–2.5L depending on model",
+          "Factory CNG premium over petrol: ₹60,000–1L (factory fitment preferred over aftermarket)",
+          "Aftermarket CNG fitment: ₹35,000–60,000 but voids warranty; use only with manufacturer approval",
+          "Petrol-hybrid like Maruti Grand Vitara: Commands ₹2.5L premium but delivers diesel-like efficiency"
+        ]
+      },
+      {
+        "heading": "Performance Characteristics",
+        "body": "Each fuel type delivers a noticeably different driving character. Petrol engines are more refined and responsive; diesel engines deliver strong low-end torque; CNG suffers from power loss.",
+        "points": [
+          "Petrol: Most refined, highest revving, best NVH (noise/vibration/harshness) in class",
+          "Diesel: 15–25% more torque than petrol equivalent — excellent for loaded highway driving and overtaking",
+          "CNG: 10–15% power reduction vs petrol, noticeable lag from standstill — not ideal for performance driving",
+          "Diesel automatic: Rare in India below ₹20L — most affordable diesels are manual only"
+        ]
+      },
+      {
+        "heading": "Maintenance and Reliability",
+        "body": "Modern common-rail diesel engines are more complex than their predecessors and require careful maintenance. CNG adds components but the engine itself sees less wear due to cleaner combustion.",
+        "points": [
+          "Diesel: DPF (Diesel Particulate Filter) failures are expensive — avoid short city trips of under 15 km",
+          "Petrol: Simplest maintenance, lowest service costs, most independent garage compatibility",
+          "CNG: Kit maintenance every 2 years; cylinder hydrostatic testing required every 5 years",
+          "Oil change interval: Diesel every 7,500 km, Petrol every 10,000 km, CNG every 10,000 km"
+        ]
+      },
+      {
+        "heading": "CNG Infrastructure",
+        "body": "CNG infrastructure is excellent in Delhi NCR, Gujarat, Mumbai, and Pune — but sparse in South India and Northeast India. This is a critical factor for buyers outside major metros.",
+        "points": [
+          "Strong CNG infrastructure: Delhi NCR, Gujarat (Ahmedabad, Surat), Maharashtra (Mumbai, Pune, Nashik)",
+          "Limited/no CNG network: Most of South India, Northeast, hilly regions",
+          "CNG range is typically 300–350 km per fill — highway trips require CNG station planning",
+          "Maruti, Hyundai, Tata, Honda all offer factory-fitted CNG — always prefer these over aftermarket"
+        ]
+      },
+      {
+        "heading": "Who Should Choose What",
+        "body": "The right fuel type depends on your city, annual mileage, and driving pattern. Here is a quick decision guide.",
+        "points": [
+          "Under 10,000 km/year → Petrol (simplest, most flexible, no break-even pressure)",
+          "10,000–20,000 km/year in metro with CNG network → CNG (best running economics)",
+          "15,000+ km/year with no CNG → Diesel (if model offers a good diesel, otherwise strong-hybrid petrol)",
+          "Long highway drives + torque preference → Diesel",
+          "South India or rural buyer → Petrol or petrol-hybrid (CNG network too sparse)"
+        ]
+      }
+    ]
   },
   {
     "id": "adas-explained",
@@ -57,7 +307,69 @@
     "readTime": 11,
     "date": "2024-07-10",
     "featured": true,
-    "content": "Advanced Driver Assistance Systems are becoming standard in modern vehicles. Here is how they work."
+    "content": "Advanced Driver Assistance Systems are becoming standard in modern vehicles. Here is how they work.",
+    "sections": [
+      {
+        "heading": "What is ADAS?",
+        "body": "Advanced Driver Assistance Systems (ADAS) are electronic technologies that help drivers avoid collisions and reduce driving fatigue. They range from passive warnings to active interventions. ADAS Level 2 — the most common in Indian cars over ₹15L — means the car can control both steering AND speed simultaneously, but requires the driver to remain attentive at all times.",
+        "points": [
+          "Level 0: No automation — conventional car",
+          "Level 1: Single-axis automation (cruise control OR lane keep, not both)",
+          "Level 2: Both steering and speed control simultaneously (Hyundai Creta, Mahindra XUV700, etc.)",
+          "Level 3+: Full automation in defined conditions — not available on Indian market cars yet"
+        ]
+      },
+      {
+        "heading": "Automatic Emergency Braking (AEB)",
+        "body": "AEB is considered the most life-saving ADAS technology available. It uses cameras and/or radar to detect an imminent collision and automatically applies the brakes if the driver fails to react in time. Studies show AEB reduces rear-end collisions by 38%.",
+        "points": [
+          "Front AEB: Brakes for pedestrians and vehicles ahead",
+          "Intersection AEB: Detects cross-traffic at junctions (available on select models)",
+          "Reverse AEB: Prevents backing into obstacles — useful for parking",
+          "Euro NCAP requires AEB to score 5 stars; Bharat NCAP includes it in advanced safety assessment"
+        ]
+      },
+      {
+        "heading": "Lane Assist Technologies",
+        "body": "Lane departure systems range from simple warnings to active steering corrections. Modern systems can keep the car centred in its lane for extended periods on highways.",
+        "points": [
+          "Lane Departure Warning (LDW): Beeps or vibrates steering when drifting without indicator",
+          "Lane Keep Assist (LKA): Applies gentle steering correction to keep you in lane",
+          "Lane Centring Assist (LCA): Continuously keeps the car centred — part of Level 2 ADAS",
+          "Blind Spot Detection (BSD): Warns when a vehicle is in your blind spot — critically underrated safety feature"
+        ]
+      },
+      {
+        "heading": "Adaptive Cruise Control",
+        "body": "Unlike regular cruise control, Adaptive Cruise Control (ACC) uses radar to maintain a set distance from the car ahead. It automatically slows down in traffic and accelerates back to your set speed. Highway Stop & Go extends this to full-stop capability in heavy traffic.",
+        "points": [
+          "Standard ACC: Maintains gap at speeds above ~30 km/h",
+          "Highway Stop & Go: Can brake to a complete stop and re-accelerate — reduces highway driving fatigue significantly",
+          "Following distance: Usually 3 settable levels (close/medium/far)",
+          "Available in India on: Mahindra XUV700, Hyundai Creta SX(O), Kia Seltos, MG Astor"
+        ]
+      },
+      {
+        "heading": "Parking and Reversing Technologies",
+        "body": "Modern parking systems have evolved far beyond rear cameras. Surround-view monitors and auto-park functions are now available on cars as affordable as the Tata Punch.",
+        "points": [
+          "Rear camera: Standard on most cars above ₹8L today",
+          "360° Surround View Monitor (SVM): Four wide-angle cameras stitched into a bird's-eye view",
+          "Automatic parking assist: Car steers itself into a parking space — driver controls throttle/brake",
+          "Front parking sensors: Underrated but essential on cars with long overhangs"
+        ]
+      },
+      {
+        "heading": "What to Look for When Buying",
+        "body": "Not all ADAS implementations are equal. The quality of cameras, the number of sensors, and the software processing speed determine how reliable the system is. A poorly implemented ADAS that gives false warnings trains drivers to ignore it.",
+        "points": [
+          "Prioritize AEB and blind spot detection above other features — these have the highest safety impact",
+          "Test ADAS features during your test drive — some systems are too aggressive or too slow to react",
+          "Euro NCAP ADAS testing scores tell you how reliable a system is — check before buying",
+          "In India, Mahindra XUV700's ADAS is considered the best implementation at its price point"
+        ]
+      }
+    ]
   },
   {
     "id": "how-to-read-ncap-ratings",
@@ -69,6 +381,59 @@
     "readTime": 7,
     "date": "2024-06-18",
     "featured": false,
-    "content": "Safety ratings are crucial when choosing a vehicle. This guide explains how to interpret them."
+    "content": "Safety ratings are crucial when choosing a vehicle. This guide explains how to interpret them.",
+    "sections": [
+      {
+        "heading": "What NCAP Tests Actually Measure",
+        "body": "NCAP (New Car Assessment Programme) crash tests simulate real-world accidents at controlled speeds to measure how well a car protects its occupants. The star rating reflects the probability of serious injury in a crash — not whether the car will prevent a crash.",
+        "points": [
+          "5 stars ≠ crash-proof — it means excellent protection if a crash happens",
+          "Tests include frontal offset, side pole impact, far-side impact, and pedestrian tests",
+          "Safety technology (ADAS like AEB) now contributes up to 25% of the final score in Euro NCAP",
+          "A 0-star rated car can still drive and be insured — there is no legal minimum in India (yet)"
+        ]
+      },
+      {
+        "heading": "Global NCAP vs Bharat NCAP",
+        "body": "Global NCAP tests Indian-market cars using protocols developed for emerging market vehicles. Bharat NCAP, launched in 2023 and administered by ICAT/NATRAX, is India's own mandatory crash test programme aligned with Global NCAP but conducted domestically.",
+        "points": [
+          "Global NCAP: Voluntary, international — has tested Indian cars since 2014 revealing many 0-1 star results",
+          "Bharat NCAP: Mandatory from October 2023 for new passenger vehicles in India",
+          "Bharat NCAP tests adult occupant, child occupant, and safety assist (ADAS) separately",
+          "First Bharat NCAP results (2023): Tata Nexon, Punch, Altroz scored 5 stars for adult occupant protection"
+        ]
+      },
+      {
+        "heading": "Euro NCAP — The Gold Standard",
+        "body": "Euro NCAP is the most rigorous crash test programme in the world. Cars tested under Euro NCAP must handle a broader set of scenarios than Global or Bharat NCAP. Indian-spec versions of cars may differ structurally from Euro-spec models.",
+        "points": [
+          "Euro NCAP tests include: Full-width frontal rigid barrier, side MDB, side pole, AEB, LSS, ESA",
+          "Since 2020: Far-side occupant impact and exit assist (preventing opening door into traffic) added",
+          "Indian-spec cars sometimes have fewer airbags than Euro-spec — check the specific test spec",
+          "Hyundai Creta 2024 (Indian spec) earned 5 stars — one of the first India-market models to do so"
+        ]
+      },
+      {
+        "heading": "How to Read the Score Sheet",
+        "body": "NCAP publishes detailed score breakdowns beyond the headline stars. Understanding these sub-scores helps you evaluate a specific car's real strengths and weaknesses.",
+        "points": [
+          "Adult Occupant Protection (AOP): Scores on head, chest, leg protection in frontal and side crashes",
+          "Child Occupant Protection (COP): Tests for child seats in forward and rearward-facing positions",
+          "Vulnerable Road User (VRU): Pedestrian and cyclist protection from the front of the car",
+          "Safety Assist: Scores how well the car's ADAS features perform in real-world scenarios"
+        ]
+      },
+      {
+        "heading": "India's Safest Cars — 5-Star Bharat NCAP",
+        "body": "As of late 2024, the following are the 5-star Bharat NCAP performers. The number of airbags is a shortcut indicator — but NCAP body structure rigidity matters more than airbag count alone.",
+        "points": [
+          "Tata Nexon 2023: 5★ Adult, 3★ Child — 6 airbags, strong body structure",
+          "Tata Punch 2023: 5★ Adult, 4★ Child — impressive for a sub-₹10L car",
+          "Tata Altroz 2023: 5★ Adult, 4★ Child — best-in-class safety for a hatchback",
+          "Mahindra XUV300: 5★ Global NCAP — 7 airbags, ESC standard across all variants",
+          "Avoid: Cars with 0–2 star ratings from Global NCAP — several older budget models still score poorly"
+        ]
+      }
+    ]
   }
 ]

@@ -46,6 +46,10 @@ export default function Home() {
   const [heroVisible, setHeroVisible] = useState(false)
   const navigate = useNavigate()
 
+  const totalVehicles = vehicles.length
+  const totalBrands = new Set(vehicles.map(v => v.brand)).size
+  const totalVariants = vehicles.reduce((s, v) => s + v.variants.length, 0)
+
   useEffect(() => {
     const timer = setTimeout(() => setHeroVisible(true), 50)
     return () => clearTimeout(timer)
@@ -110,18 +114,18 @@ export default function Home() {
           </div>
           <div className={styles.heroStats}>
             <div className={styles.stat}>
-              <span className={styles.statNum}>12+</span>
-              <span className={styles.statLabel}>Vehicles</span>
+              <span className={styles.statNum}>{totalVehicles}+</span>
+              <span className={styles.statLabel}>Models</span>
             </div>
             <div className={styles.statDivider} />
             <div className={styles.stat}>
-              <span className={styles.statNum}>15+</span>
+              <span className={styles.statNum}>{totalBrands}+</span>
               <span className={styles.statLabel}>Brands</span>
             </div>
             <div className={styles.statDivider} />
             <div className={styles.stat}>
-              <span className={styles.statNum}>50+</span>
-              <span className={styles.statLabel}>Data Points</span>
+              <span className={styles.statNum}>{totalVariants}+</span>
+              <span className={styles.statLabel}>Variants</span>
             </div>
           </div>
         </div>

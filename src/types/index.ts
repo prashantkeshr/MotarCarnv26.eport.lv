@@ -87,6 +87,12 @@ export interface Vehicle {
   lastVerified: string
 }
 
+export interface GuideSection {
+  heading: string
+  body: string
+  points?: string[]
+}
+
 export interface Guide {
   id: string
   slug: string
@@ -98,6 +104,7 @@ export interface Guide {
   date: string
   featured: boolean
   content: string
+  sections?: GuideSection[]
 }
 
 export type BodyType = 'Hatchback' | 'Sedan' | 'SUV' | 'Coupe' | 'Convertible' | 'Sports' | 'Luxury' | 'Pickup' | 'Van' | 'Electric'

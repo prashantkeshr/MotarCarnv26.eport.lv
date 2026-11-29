@@ -3,6 +3,7 @@ import { Heart, GitCompare, Zap, Fuel, Shield, Star } from 'lucide-react'
 import { useAppStore } from '../../store'
 import type { Vehicle } from '../../types'
 import { formatPrice } from '../../utils/format'
+import CarSilhouette from '../CarSilhouette/CarSilhouette'
 import styles from './VehicleCard.module.css'
 
 interface Props {
@@ -41,13 +42,7 @@ export default function VehicleCard({ vehicle, className = '' }: Props) {
             </span>
           )}
           <div className={styles.imagePlaceholder} aria-hidden="true">
-            <svg viewBox="0 0 200 100" fill="none" className={styles.carSvg}>
-              <rect x="20" y="45" width="160" height="40" rx="8" fill="currentColor" opacity="0.08"/>
-              <path d="M50 45 L70 25 L130 25 L150 45" stroke="currentColor" strokeWidth="2" fill="none" opacity="0.15"/>
-              <circle cx="65" cy="85" r="12" fill="currentColor" opacity="0.12"/>
-              <circle cx="135" cy="85" r="12" fill="currentColor" opacity="0.12"/>
-              <line x1="20" y1="65" x2="180" y2="65" stroke="currentColor" strokeWidth="1" opacity="0.1"/>
-            </svg>
+            <CarSilhouette type={vehicle.type} className={styles.carSvg} />
             <span className={styles.carLabel}>{vehicle.model}</span>
           </div>
           {/* Actions */}

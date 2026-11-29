@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
-import { BookOpen, Clock, ChevronRight } from 'lucide-react'
+import { BookOpen, Clock, ChevronRight, CheckCircle2 } from 'lucide-react'
 import guidesData from '../../data/guides.json'
 import type { Guide } from '../../types'
 import { formatDate } from '../../utils/format'
@@ -85,11 +85,34 @@ export function GuideDetail() {
       </div>
       <div className="container" style={{ padding: '40px var(--space-lg) 60px', maxWidth: '800px' }}>
         <div className={styles.articleBody}>
-          <p>{guide.content}</p>
-          <div className={styles.comingSoon}>
-            <BookOpen size={32} />
-            <h3>Full article coming soon</h3>
-            <p>We're working on the complete version of this guide with detailed, verified information.</p>
+          <p className={styles.lead}>{guide.content}</p>
+          {guide.sections && guide.sections.length > 0 ? (
+            <div className={styles.sections}>
+              {guide.sections.map((section, i) => (
+                <section key={i} className={styles.articleSection}>
+                  <h2 className={styles.sectionHeading}>{section.heading}</h2>
+                  <p className={styles.sectionBody}>{section.body}</p>
+                  {section.points && section.points.length > 0 && (
+                    <ul className={styles.pointsList}>
+                      {section.points.map((point, j) => (
+                        <li key={j} className={styles.pointItem}>
+                          <CheckCircle2 size={16} className={styles.pointIcon} />
+                          <span>{point}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </section>
+              ))}
+            </div>
+          ) : (
+            <div className={styles.comingSoon}>
+              <BookOpen size={32} />
+              <h3>Full article coming soon</h3>
+              <p>We're working on the complete version of this guide with detailed, verified information.</p>
+            </div>
+          )}
+          <div className={styles.articleFooter}>
             <Link to="/guides" className="btn btn-secondary btn-sm">← Back to Guides</Link>
           </div>
         </div>
