@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef, useCallback } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import {
   Search, ArrowRight, Zap, Shield, TrendingUp, ChevronRight,
@@ -41,6 +41,39 @@ const FEATURES = [
   { icon: Globe, title: 'Global Markets', desc: 'India-first with architecture for US, UK, Germany, Japan and beyond.' },
 ]
 
+function useCountUp(target: number, duration = 1200) {
+  const [count, setCount] = useState(0)
+  const [triggered, setTriggered] = useState(false)
+  const ref = useRef<HTMLSpanElement>(null)
+
+  const startAnimation = useCallback(() => {
+    if (triggered) return
+    setTriggered(true)
+    const startTime = performance.now()
+    const step = (now: number) => {
+      const elapsed = now - startTime
+      const progress = Math.min(elapsed / duration, 1)
+      const eased = 1 - Math.pow(1 - progress, 3)
+      setCount(Math.round(eased * target))
+      if (progress < 1) requestAnimationFrame(step)
+    }
+    requestAnimationFrame(step)
+  }, [target, duration, triggered])
+
+  useEffect(() => {
+    const el = ref.current
+    if (!el) return
+    const observer = new IntersectionObserver(
+      ([entry]) => { if (entry.isIntersecting) startAnimation() },
+      { threshold: 0.3 }
+    )
+    observer.observe(el)
+    return () => observer.disconnect()
+  }, [startAnimation])
+
+  return { count, ref }
+}
+
 export default function Home() {
   const [searchQuery, setSearchQuery] = useState('')
   const [heroVisible, setHeroVisible] = useState(false)
@@ -49,6 +82,10 @@ export default function Home() {
   const totalVehicles = vehicles.length
   const totalBrands = new Set(vehicles.map(v => v.brand)).size
   const totalVariants = vehicles.reduce((s, v) => s + v.variants.length, 0)
+
+  const vehicleCounter = useCountUp(totalVehicles)
+  const brandCounter = useCountUp(totalBrands)
+  const variantCounter = useCountUp(totalVariants)
 
   useEffect(() => {
     const timer = setTimeout(() => setHeroVisible(true), 50)
@@ -114,17 +151,17 @@ export default function Home() {
           </div>
           <div className={styles.heroStats}>
             <div className={styles.stat}>
-              <span className={styles.statNum}>{totalVehicles}+</span>
+              <span className={styles.statNum} ref={vehicleCounter.ref}>{vehicleCounter.count}+</span>
               <span className={styles.statLabel}>Models</span>
             </div>
             <div className={styles.statDivider} />
             <div className={styles.stat}>
-              <span className={styles.statNum}>{totalBrands}+</span>
+              <span className={styles.statNum} ref={brandCounter.ref}>{brandCounter.count}+</span>
               <span className={styles.statLabel}>Brands</span>
             </div>
             <div className={styles.statDivider} />
             <div className={styles.stat}>
-              <span className={styles.statNum}>{totalVariants}+</span>
+              <span className={styles.statNum} ref={variantCounter.ref}>{variantCounter.count}+</span>
               <span className={styles.statLabel}>Variants</span>
             </div>
           </div>

@@ -208,5 +208,61 @@
     "logo": null,
     "website": "https://www.tesla.com",
     "models": ["model-3", "model-y", "model-s", "model-x", "cybertruck"]
+  },
+  {
+    "id": "mg",
+    "name": "MG Motor",
+    "slug": "mg",
+    "country": "China / UK",
+    "countryCode": "CN",
+    "founded": 1924,
+    "description": "Originally British, now under SAIC Motor, MG Motor has re-entered India with a bang. Known for feature-rich SUVs with large touchscreens and internet connectivity at competitive prices.",
+    "category": ["SUV", "Electric", "Family"],
+    "markets": ["IN", "UK", "AU"],
+    "logo": null,
+    "website": "https://www.mgmotor.co.in",
+    "models": ["hector", "zs-ev", "astor", "gloster"]
+  },
+  {
+    "id": "jeep",
+    "name": "Jeep",
+    "slug": "jeep",
+    "country": "USA",
+    "countryCode": "US",
+    "founded": 1941,
+    "description": "Born from WWII military vehicles, Jeep defines off-road adventure. The iconic brand brings legendary 4x4 capability and distinctive design to every segment from compact to flagship SUVs.",
+    "category": ["SUV", "Off-road", "Luxury"],
+    "markets": ["IN", "US", "UK", "AU"],
+    "logo": null,
+    "website": "https://www.jeepindia.com",
+    "models": ["compass", "meridian", "wrangler", "grand-cherokee"]
+  },
+  {
+    "id": "audi",
+    "name": "Audi",
+    "slug": "audi",
+    "country": "Germany",
+    "countryCode": "DE",
+    "founded": 1909,
+    "description": "Vorsprung durch Technik — Progress through Technology. Audi combines progressive design with Quattro AWD technology and Virtual Cockpit displays to deliver a premium experience across all segments.",
+    "category": ["Luxury", "Performance", "SUV", "Electric"],
+    "markets": ["IN", "DE", "UK", "US", "JP"],
+    "logo": null,
+    "website": "https://www.audi.in",
+    "models": ["a4", "a6", "q5", "q7", "e-tron", "rs-7", "tt"]
+  },
+  {
+    "id": "mercedes-benz",
+    "name": "Mercedes-Benz",
+    "slug": "mercedes-benz",
+    "country": "Germany",
+    "countryCode": "DE",
+    "founded": 1926,
+    "description": "The inventor of the automobile continues to lead in automotive luxury and technology. Mercedes-Benz defines excellence across sedans, SUVs and an expanding electric EQ range.",
+    "category": ["Luxury", "Performance", "SUV", "Electric"],
+    "markets": ["IN", "DE", "UK", "US", "JP"],
+    "logo": null,
+    "website": "https://www.mercedes-benz.co.in",
+    "models": ["c-class", "e-class", "s-class", "gle", "gla-200", "eqb", "amg-gt"]
   }
 ]

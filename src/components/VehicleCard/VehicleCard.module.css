@@ -12,18 +12,28 @@
 /* Image */
 .imageWrap {
   position: relative; aspect-ratio: 16/9;
-  background: var(--bg-elevated); overflow: hidden;
+  overflow: hidden; transition: background var(--transition-slow);
 }
 .evBadge { position: absolute; top: 10px; left: 10px; z-index: 2; }
 .imagePlaceholder {
   width: 100%; height: 100%;
   display: flex; flex-direction: column; align-items: center; justify-content: center;
-  color: var(--text-muted);
+  position: relative;
 }
-.carSvg { width: 65%; max-width: 200px; color: var(--text-muted); }
-.carLabel {
-  font-size: 11px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase;
-  color: var(--text-disabled); margin-top: 8px;
+.carGlow {
+  position: absolute; inset: 0; pointer-events: none;
+  transition: opacity var(--transition-slow);
+}
+.card:hover .carGlow { opacity: 1.4; }
+.carSvg {
+  width: 72%; max-width: 220px;
+  transition: transform 0.4s cubic-bezier(0.16,1,0.3,1), filter 0.4s;
+  filter: drop-shadow(0 8px 16px rgba(0,0,0,0.5));
+  position: relative; z-index: 1;
+}
+.card:hover .carSvg {
+  transform: scale(1.05) translateY(-2px);
+  filter: drop-shadow(0 12px 24px rgba(0,0,0,0.6));
 }
 
 /* Card actions */
@@ -50,9 +60,14 @@
   display: flex; align-items: center; justify-content: space-between;
   margin-bottom: 6px;
 }
-.type {
+.metaLeft { display: flex; flex-direction: column; gap: 1px; }
+.brand {
   font-size: 11px; font-weight: 600; letter-spacing: 0.5px; text-transform: uppercase;
-  color: var(--text-muted);
+  color: var(--text-disabled);
+}
+.type {
+  font-size: 10px; font-weight: 500; letter-spacing: 0.3px;
+  color: var(--text-disabled); text-transform: uppercase;
 }
 .ncap {
   display: flex; align-items: center; gap: 3px;
