@@ -555,7 +555,7 @@ export default function VehicleDetail() {
         {/* Source attribution */}
         <div className={styles.sourceNote}>
           <Info size={14} />
-          <span>Data sourced from {vehicle.source}. Last verified: {vehicle.lastVerified}. Specifications may vary by region and are subject to change.</span>
+          <span>Indicative figures, not yet verified against the manufacturer. Check prices and specifications with an official dealer before relying on them.</span>
         </div>
       </div>
 

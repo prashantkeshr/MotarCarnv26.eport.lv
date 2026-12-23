@@ -1,6 +1,6 @@
 /* ---- BREADCRUMB ---- */
 .breadcrumbBar {
-  position: sticky; top: 64px; z-index: 20;
+  position: sticky; top: var(--header-height); z-index: 20;
   background: rgba(10,10,11,0.85); backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--border-subtle);
   padding: 10px 0;
@@ -193,7 +193,7 @@
 /* ---- VARIANT BAR ---- */
 .variantBar {
   padding: 16px 0; background: var(--bg-base);
-  border-bottom: 1px solid var(--border-subtle); position: sticky; top: 101px; z-index: 15;
+  border-bottom: 1px solid var(--border-subtle); z-index: 15;
   background: rgba(10,10,11,0.9); backdrop-filter: blur(12px);
 }
 .variantScroll {
@@ -222,7 +222,7 @@
 .tabBar {
   border-bottom: 1px solid var(--border-subtle);
   background: rgba(10,10,11,0.9); backdrop-filter: blur(12px);
-  position: sticky; top: 149px; z-index: 14;
+  z-index: 14;
 }
 .tabs { display: flex; gap: 0; overflow-x: auto; scrollbar-width: none; }
 .tabs::-webkit-scrollbar { display: none; }

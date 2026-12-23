@@ -1,32 +1,44 @@
-import { Routes, Route } from 'react-router-dom'
+import { lazy, Suspense, useEffect } from 'react'
+import { Routes, Route, useLocation, Navigate } from 'react-router-dom'
 import Header from './components/Header/Header'
 import Footer from './components/Footer/Footer'
-import Home from './pages/Home/Home'
-import Cars from './pages/Cars/Cars'
-import VehicleDetail from './pages/VehicleDetail/VehicleDetail'
-import { Brands } from './pages/Brands/Brands'
-import BrandDetail from './pages/BrandDetail/BrandDetail'
-import Compare from './pages/Compare/Compare'
-import Electric from './pages/Electric/Electric'
-import Finder from './pages/Finder/Finder'
-import { Guides, GuideDetail } from './pages/Guides/Guides'
-import Calculators from './pages/Calculators/Calculators'
-import Saved from './pages/Saved/Saved'
-import Knowledge from './pages/Knowledge/Knowledge'
-import Markets from './pages/Markets/Markets'
-import NotFound from './pages/NotFound/NotFound'
+import { Home, Explore, Search, Makers, MakerPage, Item, Compare as CatalogCompare, Garage } from './catalog/pages'
+import './catalog/catalog.css'
+
+const Cars = lazy(() => import('./pages/Cars/Cars'))
+const VehicleDetail = lazy(() => import('./pages/VehicleDetail/VehicleDetail'))
+const BrandDetail = lazy(() => import('./pages/BrandDetail/BrandDetail'))
+const Compare = lazy(() => import('./pages/Compare/Compare'))
+const Electric = lazy(() => import('./pages/Electric/Electric'))
+const Finder = lazy(() => import('./pages/Finder/Finder'))
+const Guides = lazy(() => import('./pages/Guides/Guides').then(m => ({ default: m.Guides })))
+const GuideDetail = lazy(() => import('./pages/Guides/Guides').then(m => ({ default: m.GuideDetail })))
+const Calculators = lazy(() => import('./pages/Calculators/Calculators'))
+const Saved = lazy(() => import('./pages/Saved/Saved'))
+const Knowledge = lazy(() => import('./pages/Knowledge/Knowledge'))
+const Markets = lazy(() => import('./pages/Markets/Markets'))
+const NotFound = lazy(() => import('./pages/NotFound/NotFound'))
 
 export default function App() {
+  const { pathname } = useLocation()
+  useEffect(() => { window.scrollTo(0, 0) }, [pathname])
   return (
     <>
       <Header />
+      <Suspense fallback={<main className="page"><p className="state">Loading…</p></main>}>
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/cars" element={<Cars />} />
         <Route path="/cars/:brand/:model" element={<VehicleDetail />} />
-        <Route path="/brands" element={<Brands />} />
+        <Route path="/brands" element={<Navigate to="/makers" replace />} />
         <Route path="/brands/:slug" element={<BrandDetail />} />
-        <Route path="/compare" element={<Compare />} />
+        <Route path="/explore/:category" element={<Explore />} />
+        <Route path="/v/:category/:shard/:id" element={<Item />} />
+        <Route path="/search" element={<Search />} />
+        <Route path="/makers" element={<Makers />} />
+        <Route path="/makers/:slug" element={<MakerPage />} />
+        <Route path="/compare" element={<CatalogCompare />} />
+        <Route path="/cars/compare" element={<Compare />} />
         <Route path="/electric" element={<Electric />} />
         <Route path="/finder" element={<Finder />} />
         <Route path="/guides" element={<Guides />} />
@@ -34,9 +46,11 @@ export default function App() {
         <Route path="/calculators" element={<Calculators />} />
         <Route path="/knowledge" element={<Knowledge />} />
         <Route path="/markets" element={<Markets />} />
-        <Route path="/saved" element={<Saved />} />
+        <Route path="/saved" element={<Garage />} />
+        <Route path="/cars/saved" element={<Saved />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
+      </Suspense>
       <Footer />
     </>
   )

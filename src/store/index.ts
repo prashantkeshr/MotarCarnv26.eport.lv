@@ -1,7 +1,13 @@
 import { create } from 'zustand'
 import type { CompareVehicle } from '../types'
+import type { Ref } from '../catalog/api'
 
 interface AppState {
+  garage: Ref[]
+  bench: Ref[]
+  toggleGarage: (ref: Ref) => void
+  toggleBench: (ref: Ref) => void
+  clearBench: () => void
   compareList: CompareVehicle[]
   favorites: string[]
   selectedMarket: string
@@ -32,7 +38,38 @@ const getStoredSearches = (): string[] => {
   } catch { return [] }
 }
 
+const load = <T,>(key: string, fallback: T): T => {
+  try {
+    return JSON.parse(localStorage.getItem(key) ?? 'null') ?? fallback
+  } catch { return fallback }
+}
+
+const persist = (key: string, value: unknown) => {
+  try { localStorage.setItem(key, JSON.stringify(value)) } catch { /* storage blocked */ }
+}
+
 export const useAppStore = create<AppState>((set, get) => ({
+  garage: load<Ref[]>('motoryx_garage', []),
+  bench: load<Ref[]>('motoryx_bench', []),
+
+  toggleGarage: (ref) => {
+    const list = get().garage
+    const next = list.some(r => r.id === ref.id) ? list.filter(r => r.id !== ref.id) : [ref, ...list]
+    persist('motoryx_garage', next)
+    set({ garage: next })
+  },
+
+  toggleBench: (ref) => {
+    const list = get().bench
+    const has = list.some(r => r.id === ref.id)
+    if (!has && list.length >= 4) return
+    const next = has ? list.filter(r => r.id !== ref.id) : [...list, ref]
+    persist('motoryx_bench', next)
+    set({ bench: next })
+  },
+
+  clearBench: () => { persist('motoryx_bench', []); set({ bench: [] }) },
+
   compareList: [],
   favorites: getStoredFavorites(),
   selectedMarket: getStoredMarket(),

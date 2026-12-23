@@ -77,7 +77,7 @@ export default function Cars() {
       <div className={styles.hero}>
         <div className="container">
           <h1 className={styles.heroTitle}>Explore Vehicles</h1>
-          <p className={styles.heroDesc}>Discover and compare cars with verified specifications</p>
+          <p className={styles.heroDesc}>India price guide. Figures are indicative and not yet verified against manufacturers.</p>
           <div className={styles.heroSearch}>
             <Search size={18} className={styles.searchIcon} />
             <input
