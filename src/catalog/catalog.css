@@ -114,3 +114,17 @@
   .topactions { gap: 4px; }
   .topbar .wrap { gap: 8px; }
 }
+
+.story { max-width: 80ch; }
+.story details { border-bottom: 1px solid var(--border-subtle); }
+.story summary { cursor: pointer; padding: 14px 0; font: 700 22px var(--font-display); text-transform: uppercase; }
+.story summary:hover { color: var(--accent); }
+.story h4 { font: 600 17px var(--font-display); text-transform: uppercase; color: var(--accent); margin: 16px 0 8px; }
+.story p { margin-bottom: 12px; color: var(--text-secondary); line-height: 1.7; overflow-wrap: anywhere; }
+.keyfacts { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 10px; margin-top: 28px; }
+.keyfacts div { border: 1px solid var(--border-subtle); border-top: 2px solid var(--accent); background: var(--bg-elevated); padding: 12px; min-width: 0; }
+.keyfacts span { display: block; font: 600 11px var(--font-mono); text-transform: uppercase; color: var(--text-muted); margin-bottom: 4px; }
+.keyfacts b { font-weight: 600; overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.chips { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; margin-bottom: 12px; }
+.chips button { white-space: nowrap; background: var(--bg-elevated); color: var(--text-secondary); border: 1px solid var(--border-default); border-radius: 99px; padding: 6px 14px; cursor: pointer; }
+.chips button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--text-inverse); font-weight: 600; }

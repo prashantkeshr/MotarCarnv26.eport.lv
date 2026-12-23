@@ -85,6 +85,11 @@ export default function Listing({ entries }: { entries: Entry[] }) {
         </select>
         <label><input type="checkbox" checked={photo} onChange={e => set('photo', e.target.checked ? '' : '0')} /> With photo</label>
       </div>
+      <div className="chips" role="group" aria-label="Browse by country">
+        {tally(e => e.o).slice(0, 14).map(([v, n]) => (
+          <button key={v} aria-pressed={origin === v} onClick={() => set('origin', origin === v ? '' : v)}>{v} · {n.toLocaleString()}</button>
+        ))}
+      </div>
       <p className="muted mono">{list.length.toLocaleString()} results</p>
       <div className="grid">{list.slice((page - 1) * PAGE, page * PAGE).map(e => <VCard key={e.id} e={e} />)}</div>
       {pages > 1 && (

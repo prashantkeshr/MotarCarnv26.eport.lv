@@ -9,6 +9,7 @@ import type { CategoryId, Detail } from './types'
 import Listing from './Listing'
 import VCard from './VCard'
 import Gallery from './Gallery'
+import Story from './Story'
 import { useRegion } from './region'
 
 const Status = ({ error }: { error?: string }) => (
@@ -152,6 +153,9 @@ export function MakerPage() {
   )
 }
 
+const KEY_FACTS = ['National origin', 'Manufacturer', 'Role', 'First flight', 'Introduced', 'Production', 'Number built',
+  'Primary user', 'Engine', 'Power', 'Top speed', 'Range', 'Capacity', 'Crew', 'Max takeoff weight', 'Length']
+
 export function Item() {
   const { category = '', id = '' } = useParams()
   const { data, error } = useData(`item:${category}:${id}`, async () => {
@@ -209,6 +213,12 @@ export function Item() {
             </p>
           </div>
         </div>
+        {detail.specs.length > 0 && (
+          <div className="keyfacts">
+            {KEY_FACTS.flatMap(label => detail.specs.find(s => s.label === label) ?? []).slice(0, 8)
+              .map(s => <div key={s.label}><span>{s.label}</span><b title={s.value}>{s.value}</b></div>)}
+          </div>
+        )}
         <Gallery title={detail.source.title} name={entry.n} />
         <section className="block">
           <div className="block-head"><h2 className="h2">Specifications</h2></div>
@@ -223,6 +233,7 @@ export function Item() {
             </div>
           )}
         </section>
+        <Story title={detail.source.title} url={detail.source.url} />
         {related.length > 0 && (
           <section className="block">
             <div className="block-head"><h2 className="h2">Related</h2></div>
