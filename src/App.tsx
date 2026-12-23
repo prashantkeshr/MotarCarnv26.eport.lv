@@ -2,7 +2,7 @@ import { lazy, Suspense, useEffect } from 'react'
 import { Routes, Route, useLocation, Navigate } from 'react-router-dom'
 import Header from './components/Header/Header'
 import Footer from './components/Footer/Footer'
-import { Home, Explore, Search, Makers, MakerPage, Item, Compare as CatalogCompare, Garage } from './catalog/pages'
+import { Home, Explore, Search, Makers, MakerPage, Item, Showcase, Compare as CatalogCompare, Garage } from './catalog/pages'
 import './catalog/catalog.css'
 
 const Cars = lazy(() => import('./pages/Cars/Cars'))
@@ -35,6 +35,7 @@ export default function App() {
         <Route path="/explore/:category" element={<Explore />} />
         <Route path="/v/:category/:shard/:id" element={<Item />} />
         <Route path="/search" element={<Search />} />
+        <Route path="/showcase" element={<Showcase />} />
         <Route path="/makers" element={<Makers />} />
         <Route path="/makers/:slug" element={<MakerPage />} />
         <Route path="/compare" element={<CatalogCompare />} />

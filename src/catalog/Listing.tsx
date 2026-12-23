@@ -1,5 +1,6 @@
 import { useSearchParams } from 'react-router-dom'
-import { matches, type Entry } from './api'
+import { loadInterest, matches, useData, type Entry } from './api'
+import { useRegion } from './region'
 import VCard from './VCard'
 
 const PAGE = 48
@@ -11,8 +12,11 @@ export default function Listing({ entries }: { entries: Entry[] }) {
   const maker = params.get('maker') ?? ''
   const type = params.get('type') ?? ''
   const decade = params.get('decade') ?? ''
-  const sort = params.get('sort') ?? 'popular'
-  const photo = params.get('photo') === '1'
+  const origin = params.get('origin') ?? ''
+  const { country, lang } = useRegion()
+  const { data: interest } = useData(`interest:${lang}`, () => loadInterest(lang))
+  const sort = params.get('sort') ?? (country ? 'foryou' : 'popular')
+  const photo = params.get('photo') !== '0'
 
   const set = (key: string, value: string) => {
     const next = new URLSearchParams(params)
@@ -36,7 +40,13 @@ export default function Listing({ entries }: { entries: Entry[] }) {
     (!maker || e.m === maker) &&
     (!type || e.t === type) &&
     (!decade || (e.y !== null && Math.floor(e.y / 10) * 10 === Number(decade))) &&
+    (!origin || e.o === origin) &&
     (!photo || e.img))
+  // from your country first, then what is read most in your language, then overall popularity
+  if (sort === 'foryou') {
+    const local = (e: Entry) => (e.o === country ? 1 : 0)
+    list = [...list].sort((a, b) => local(b) - local(a) || (interest?.[b.id] ?? 0) - (interest?.[a.id] ?? 0) || b.p - a.p)
+  }
   if (sort === 'name') list = [...list].sort((a, b) => a.n.localeCompare(b.n))
   if (sort === 'newest') list = [...list].sort((a, b) => (b.y ?? 0) - (a.y ?? 0))
   if (sort === 'oldest') list = [...list].sort((a, b) => (a.y ?? 9999) - (b.y ?? 9999))
@@ -62,13 +72,18 @@ export default function Listing({ entries }: { entries: Entry[] }) {
           {tally(e => e.y ? String(Math.floor(e.y / 10) * 10) : null).sort((a, b) => b[0].localeCompare(a[0]))
             .map(([v, n]) => <option key={v} value={v}>{v}s ({n})</option>)}
         </select>
+        <select className="input" aria-label="Country of origin" value={origin} onChange={e => set('origin', e.target.value)}>
+          <option value="">Any country</option>
+          {tally(e => e.o).map(([v, n]) => <option key={v} value={v}>{v} ({n})</option>)}
+        </select>
         <select className="input" aria-label="Sort" value={sort} onChange={e => set('sort', e.target.value)}>
+          {country && <option value="foryou">For you ({country} first)</option>}
           <option value="popular">Most popular</option>
           <option value="newest">Newest first</option>
           <option value="oldest">Oldest first</option>
           <option value="name">Name A–Z</option>
         </select>
-        <label><input type="checkbox" checked={photo} onChange={e => set('photo', e.target.checked ? '1' : '')} /> With photo</label>
+        <label><input type="checkbox" checked={photo} onChange={e => set('photo', e.target.checked ? '' : '0')} /> With photo</label>
       </div>
       <p className="muted mono">{list.length.toLocaleString()} results</p>
       <div className="grid">{list.slice((page - 1) * PAGE, page * PAGE).map(e => <VCard key={e.id} e={e} />)}</div>

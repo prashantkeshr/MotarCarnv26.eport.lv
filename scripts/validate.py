@@ -38,6 +38,7 @@ for c in man["categories"]:
     print(f"{cat:20}{len(idx):7}{img / n:8.0%}{spec / n:8.0%}"
           f"{sum(bool(e['m']) for e in idx) / n:8.0%}{sum(bool(e['y']) for e in idx) / n:8.0%}")
 size = sum(os.path.getsize(os.path.join(d, f)) for d, _, fs in os.walk(root) for f in fs)
+load("home.json")
 print(f"total {len(ids)}, makers {man['makers']}, size {size / 1e6:.1f} MB, errors {len(errors)}")
 for e in errors[:20]:
     print(" ", e)

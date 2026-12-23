@@ -73,19 +73,17 @@
 .makers a:hover { color: var(--accent); }
 
 .topbar { position: fixed; inset: 0 0 auto; height: var(--header-height); z-index: 100; background: rgba(11,12,14,.94); backdrop-filter: blur(10px); border-bottom: 1px solid var(--border-default); }
-.topbar .wrap { height: 100%; display: flex; align-items: center; gap: 24px; }
+.topbar .wrap { height: 100%; display: flex; flex-wrap: wrap; align-content: center; align-items: center; justify-content: space-between; gap: 8px 12px; }
 .brandmark { font: 800 26px var(--font-display); letter-spacing: .06em; }
 .brandmark i { font-style: normal; color: var(--accent); }
-.topnav { display: flex; gap: 20px; flex: 1; overflow-x: auto; scrollbar-width: none; }
+/* its own row: the categories do not fit beside the logo */
+.topnav { order: 1; flex: 1 0 100%; display: flex; gap: 18px; overflow-x: auto; scrollbar-width: thin; }
 .topnav a { font: 600 16px var(--font-display); text-transform: uppercase; letter-spacing: .05em; color: var(--text-secondary); white-space: nowrap; }
 .topnav a:hover, .topnav a.active { color: var(--accent); }
 .topactions { display: flex; gap: 8px; }
 .topactions a { position: relative; }
 .count { position: absolute; top: -6px; right: -6px; background: var(--accent); color: var(--text-inverse); font: 600 10px var(--font-mono); padding: 0 5px; border-radius: 99px; }
 @media (max-width: 900px) {
-  :root { --header-height: 100px; }
-  .topbar .wrap { flex-wrap: wrap; align-content: center; justify-content: space-between; gap: 8px 12px; }
-  .topnav { order: 1; flex: 1 0 100%; }
   .cmp { min-width: 520px; }
   .cmp thead th:first-child, .cmp tbody th { width: 110px; }
   .wrap { padding: 0 var(--space-md); }
@@ -93,3 +91,26 @@
 
 .foot { margin-top: var(--space-4xl); border-top: 1px solid var(--border-default); padding: 32px 0 48px; color: var(--text-muted); font-size: 14px; }
 .foot nav { display: flex; flex-wrap: wrap; gap: 16px; margin-bottom: 16px; color: var(--text-secondary); }
+
+.gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 8px; }
+.gallery button { padding: 0; border: 1px solid var(--border-subtle); background: var(--bg-elevated); aspect-ratio: 4/3; cursor: pointer; }
+.gallery button:hover { border-color: var(--accent); }
+.gallery img { width: 100%; height: 100%; object-fit: cover; }
+.lightbox { position: fixed; inset: 0; z-index: 1000; background: rgba(5,6,7,.96); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 56px 16px 16px; }
+.lightbox img { max-width: 100%; max-height: calc(100vh - 140px); object-fit: contain; }
+.lightbox .iconbtn { position: absolute; }
+.lb-close { top: 12px; right: 12px; }
+.lb-prev { left: 12px; top: 50%; }
+.lb-next { right: 12px; top: 50%; }
+.regionpick { background: var(--bg-base); color: var(--text-primary); border: 1px solid var(--border-strong); padding: 6px; max-width: 130px; }
+.note { color: var(--text-secondary); margin-bottom: 16px; }
+
+:root { --header-height: 106px; }
+.topnav { gap: 14px; scrollbar-width: none; }
+.topnav a { font-size: 15px; }
+@media (max-width: 560px) {
+  .regionpick { max-width: 92px; font-size: 12px; }
+  .brandmark { font-size: 22px; }
+  .topactions { gap: 4px; }
+  .topbar .wrap { gap: 8px; }
+}

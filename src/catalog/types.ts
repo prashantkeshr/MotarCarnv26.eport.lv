@@ -2,6 +2,7 @@
 export type CategoryId =
   | 'cars' | 'motorcycles' | 'trucks' | 'buses' | 'vans'
   | 'construction' | 'agriculture' | 'mining' | 'material-handling' | 'military' | 'special'
+  | 'airliners' | 'private' | 'transport' | 'military-aircraft' | 'aircraft' | 'helicopters' | 'drones' | 'missiles' | 'rail' | 'space'
 
 /** public/data/manifest.json */
 export interface Manifest {
@@ -19,9 +20,17 @@ export interface IndexEntry {
   y: number | null    // first production year
   e: number | null    // last production year
   t: string | null    // sub-type / body style / class
+  o: string | null    // country of origin
   img: string | null  // Wikimedia thumbnail URL, about 500px wide
   s: number           // shard number holding the detail record
   p: number           // popularity score (higher = more popular)
+}
+
+/** public/data/home.json: the best-known entries with photos, overall and by country of origin */
+export interface HomeData {
+  photos: number
+  top: Partial<Record<CategoryId, (IndexEntry & { c: CategoryId })[]>>
+  local: Record<string, Partial<Record<CategoryId, (IndexEntry & { c: CategoryId })[]>>>
 }
 
 /** public/data/detail/<category>/<shard>.json -> Record<id, Detail> (~200 per shard) */

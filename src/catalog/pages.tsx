@@ -3,11 +3,13 @@ import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import { GitCompare, Heart } from 'lucide-react'
 import { useAppStore } from '../store'
 import {
-  CATEGORIES, categoryLabel, itemPath, loadAll, loadCategory, loadMakers, loadManifest, loadShard, useData, years, type Entry,
+  CATEGORIES, categoryLabel, itemPath, loadAll, loadCategory, loadHome, loadInterest, loadMakers, loadManifest, loadRecord, useData, years, type Entry,
 } from './api'
 import type { CategoryId, Detail } from './types'
 import Listing from './Listing'
 import VCard from './VCard'
+import Gallery from './Gallery'
+import { useRegion } from './region'
 
 const Status = ({ error }: { error?: string }) => (
   <p className="state" role="status">{error ? `Could not load data (${error}). Try reloading.` : 'Loading…'}</p>
@@ -16,11 +18,14 @@ const Status = ({ error }: { error?: string }) => (
 export function Home() {
   const navigate = useNavigate()
   const [q, setQ] = useState('')
+  const { country, lang, auto } = useRegion()
   const { data, error } = useData('home', async () => {
-    const [manifest, all, makers] = await Promise.all([loadManifest(), loadAll(), loadMakers()])
-    return { manifest, all, makers }
+    const [manifest, home] = await Promise.all([loadManifest(), loadHome()])
+    return { manifest, home }
   })
-  const top = (c: CategoryId) => data?.all.filter(e => e.c === c && e.img) ?? []
+  const { data: interest } = useData(`interest:${lang}`, () => loadInterest(lang))
+  const top = (c: CategoryId) => data?.home.top[c] ?? []
+  const local = country ? data?.home.local[country] : undefined
 
   return (
     <main className="page">
@@ -35,8 +40,8 @@ export function Home() {
           {data && (
             <div className="stats">
               <div><b>{data.manifest.total.toLocaleString()}</b><span>Vehicles and machines</span></div>
-              <div><b>{data.all.filter(e => e.img).length.toLocaleString()}</b><span>With photos</span></div>
-              <div><b>{data.makers.length.toLocaleString()}</b><span>Makers</span></div>
+              <div><b>{data.home.photos.toLocaleString()}</b><span>With photos</span></div>
+              <div><b>{data.manifest.makers.toLocaleString()}</b><span>Makers</span></div>
               <div><b>{data.manifest.categories.filter(c => c.count > 0).length}</b><span>Categories</span></div>
             </div>
           )}
@@ -46,6 +51,17 @@ export function Home() {
       <div className="wrap">
         {!data ? <Status error={error} /> : (
           <>
+            {local && (
+              <section className="block">
+                <div className="block-head"><h2 className="h2">From {country}</h2></div>
+                <p className="note">{auto ? 'Chosen from your time zone and browser language. Change it in the header.' : 'Chosen by you. Change it in the header.'}</p>
+                <div className="grid">
+                  {CATEGORIES.flatMap(c => local[c.id]?.slice(0, 2) ?? [])
+                    .sort((a, b) => (interest?.[b.id] ?? 0) - (interest?.[a.id] ?? 0))
+                    .slice(0, 12).map(e => <VCard key={e.id} e={e} />)}
+                </div>
+              </section>
+            )}
             <section className="block">
               <div className="block-head"><h2 className="h2">Browse by category</h2></div>
               <div className="tiles">
@@ -137,11 +153,9 @@ export function MakerPage() {
 }
 
 export function Item() {
-  const { category = '', shard = '', id = '' } = useParams()
-  const { data, error } = useData(`item:${category}:${shard}:${id}`, async () => {
-    const [list, details] = await Promise.all([loadCategory(category as CategoryId), loadShard(category, shard)])
-    const entry = list.find(e => e.id === id)
-    const detail = details[id]
+  const { category = '', id = '' } = useParams()
+  const { data, error } = useData(`item:${category}:${id}`, async () => {
+    const { list, entry, detail } = await loadRecord(category as CategoryId, id)
     if (!entry || !detail) throw new Error('not found')
     const related = list
       .filter(e => e.id !== id && entry.m && e.m === entry.m)
@@ -195,6 +209,7 @@ export function Item() {
             </p>
           </div>
         </div>
+        <Gallery title={detail.source.title} name={entry.n} />
         <section className="block">
           <div className="block-head"><h2 className="h2">Specifications</h2></div>
           {groups.length === 0 ? <p className="muted">No specifications recorded yet.</p> : (
@@ -222,7 +237,7 @@ export function Item() {
 export function Compare() {
   const { bench, toggleBench, clearBench } = useAppStore()
   const { data, error } = useData(`cmp:${bench.map(r => r.id).join()}`, () =>
-    Promise.all(bench.map(async r => (await loadShard(r.c, r.s))[r.id] as Detail | undefined)))
+    Promise.all(bench.map(async r => (await loadRecord(r.c, r.id)).detail as Detail | undefined)))
   const labels = [...new Set((data ?? []).flatMap(d => d?.specs.map(s => s.label) ?? []))]
   return (
     <main className="page">
@@ -272,8 +287,42 @@ export function Garage() {
         <p className="kicker">Saved on this device</p>
         <h1 className="display">Garage</h1>
         {garage.length === 0 ? <p className="state">Nothing saved yet. <Link to="/search">Find vehicles →</Link></p>
-          : <div className="grid block">{garage.map(r => <VCard key={r.id} e={{ ...r, y: null, e: null, t: null, p: 0 }} />)}</div>}
+          : <div className="grid block">{garage.map(r => <VCard key={r.id} e={{ ...r, y: null, e: null, t: null, o: null, p: 0 }} />)}</div>}
         <p className="state"><Link to="/cars/saved">Cars saved from the India price guide →</Link></p>
+      </div>
+    </main>
+  )
+}
+
+const SHOWCASE: { title: string; category: CategoryId; test: (e: Entry) => boolean }[] = [
+  { title: 'Supercars and ultra-luxury', category: 'cars', test: e => /^(Bugatti|Ferrari|Lamborghini|Rolls-Royce|Bentley|Pagani|Koenigsegg|McLaren|Aston Martin|Maybach)/.test(e.m ?? e.n) },
+  { title: 'Private and business jets', category: 'private', test: e => /gulfstream|learjet|citation|falcon [0-9]|bombardier global|challenger [0-9]|hondajet|phenom|legacy [0-9]/i.test(e.n) },
+  { title: 'Fighters and bombers', category: 'military-aircraft', test: e => /fighter|bomber|stealth|multirole/i.test(e.t ?? '') },
+  { title: 'Airliners', category: 'airliners', test: () => true },
+  { title: 'Helicopters', category: 'helicopters', test: () => true },
+  { title: 'Cargo giants and airlifters', category: 'transport', test: () => true },
+  { title: 'Drones', category: 'drones', test: () => true },
+  { title: 'Superbikes', category: 'motorcycles', test: e => /sport/i.test(e.t ?? '') },
+  { title: 'Rockets', category: 'space', test: () => true },
+]
+
+export function Showcase() {
+  const { data, error } = useData('showcase', async () => {
+    const lists = await Promise.all(SHOWCASE.map(s => loadCategory(s.category)))
+    return SHOWCASE.map((s, i) => ({ ...s, items: lists[i].filter(e => e.img && s.test(e)).slice(0, 12) }))
+  })
+  return (
+    <main className="page">
+      <div className="wrap block">
+        <p className="kicker">The headline machines</p>
+        <h1 className="display">Showcase</h1>
+        <p className="note">Ordered by how widely each one is written about, not by price: the source has no consistent prices.</p>
+        {!data ? <Status error={error} /> : data.filter(s => s.items.length).map(s => (
+          <section className="block" key={s.title}>
+            <div className="block-head"><h2 className="h2">{s.title}</h2><Link to={`/explore/${s.category}`}>View all →</Link></div>
+            <div className="grid">{s.items.map(e => <VCard key={e.id} e={e} />)}</div>
+          </section>
+        ))}
       </div>
     </main>
   )

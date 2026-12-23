@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import type { CategoryId, Detail, IndexEntry, Maker, Manifest } from './types'
+import type { CategoryId, Detail, HomeData, IndexEntry, Maker, Manifest } from './types'
 
 export type Entry = IndexEntry & { c: CategoryId }
 export type Ref = Pick<Entry, 'id' | 'c' | 'n' | 'm' | 'img' | 's'>
@@ -14,7 +14,17 @@ export const CATEGORIES: { id: CategoryId; label: string; blurb: string }[] = [
   { id: 'agriculture', label: 'Agriculture', blurb: 'Tractors and harvesters' },
   { id: 'mining', label: 'Mining', blurb: 'Haul trucks and diggers' },
   { id: 'material-handling', label: 'Material Handling', blurb: 'Forklifts and movers' },
-  { id: 'military', label: 'Military', blurb: 'Ground vehicles' },
+  { id: 'airliners', label: 'Passenger Aircraft', blurb: 'Airliners and regional jets' },
+  { id: 'private', label: 'Private & Charter', blurb: 'Business jets and light aircraft' },
+  { id: 'transport', label: 'Cargo & Transport', blurb: 'Freighters and airlifters' },
+  { id: 'military-aircraft', label: 'Military Aircraft', blurb: 'Fighters, bombers, trainers' },
+  { id: 'helicopters', label: 'Helicopters', blurb: 'Rotorcraft of every kind' },
+  { id: 'drones', label: 'Drones', blurb: 'Unmanned aircraft' },
+  { id: 'missiles', label: 'Missiles', blurb: 'Guided weapons' },
+  { id: 'aircraft', label: 'Other Aircraft', blurb: 'Experimental and special' },
+  { id: 'rail', label: 'Rail', blurb: 'Locomotives and trains' },
+  { id: 'space', label: 'Space', blurb: 'Launch rockets' },
+  { id: 'military', label: 'Military Ground', blurb: 'Tanks and army vehicles' },
   { id: 'special', label: 'Special Purpose', blurb: 'Fire, rescue and more' },
 ]
 
@@ -44,7 +54,19 @@ export const loadManifest = () => getJson<Manifest>('manifest.json')
 export const loadMakers = () => getJson<Maker[]>('makers.json')
 export const loadCategory = (c: CategoryId) =>
   getJson<IndexEntry[]>(`index/${c}.json`).then(list => list.map(e => ({ ...e, c })))
+export const loadHome = () => getJson<HomeData>('home.json')
+/** Article views per entry id in one language edition. */
+export const loadInterest = (lang: string | null) =>
+  lang ? getJson<Record<string, number>>(`interest/${lang}.json`).catch(() => ({} as Record<string, number>)) : Promise.resolve({} as Record<string, number>)
 export const loadShard = (c: string, s: string | number) => getJson<Record<string, Detail>>(`detail/${c}/${s}.json`)
+
+/** Looks the entry up by id: shard numbers move when the data is rebuilt, so links and saved items must not rely on them. */
+export async function loadRecord(c: CategoryId, id: string) {
+  const list = await loadCategory(c)
+  const entry = list.find(e => e.id === id)
+  const detail = entry && (await loadShard(c, entry.s))[id]
+  return { list, entry, detail }
+}
 
 export async function loadAll(): Promise<Entry[]> {
   const { categories } = await loadManifest()

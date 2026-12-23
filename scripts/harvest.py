@@ -1,4 +1,4 @@
-"""MOTORYX data harvester. Usage: python scripts/harvest.py [--sample N] [--out DIR]
+"""MOTORX data harvester. Usage: python scripts/harvest.py [--sample N] [--out DIR]
 
 Sources: English Wikipedia, Wikidata, Wikimedia Commons (public APIs). Output follows src/catalog/types.ts.
 Raw responses are cached in scripts/.cache/, so reruns are cheap and resumable (delete it to refresh).
@@ -18,24 +18,27 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(ROOT, "harvest"))
 
 from api import COMMONS, EN, WD, call, chunks, log, query_all, stats  # noqa: E402
-from discover import discover  # noqa: E402
+from discover import discover, discover_missiles, discover_new  # noqa: E402
+import regions  # noqa: E402
 import store  # noqa: E402
 from machine_types import TYPES  # noqa: E402
 from extract import extract  # noqa: E402
 from wikitext import clean, links, summary, templates, render  # noqa: E402
 
 CATS = ["cars", "motorcycles", "trucks", "buses", "vans", "construction", "agriculture", "mining",
-        "material-handling", "military", "special"]
+        "material-handling", "military", "special",
+        "airliners", "private", "transport", "military-aircraft", "aircraft", "helicopters", "drones",
+        "missiles", "rail", "space"]
 SHARD = 200
 
 
-def fetch_pages(found):
+def fetch_pages(found, later=frozenset(), latest=frozenset()):
     """Batches of 50: wikitext, short description, Wikidata id, free page image. Extract as we go."""
-    base = sorted(t for t, h in found.items() if any(not x.startswith("type:") for x in h))
+    base = sorted(t for t, h in found.items() if t not in later and t not in latest and any(not x.startswith("type:") for x in h))
     # hand-picked pages go in their own batches so the cached batches above stay valid
-    extra = sorted(set(found) - set(base))
+    extra = sorted(set(found) - set(base) - later - latest)
     records = {}
-    batches = list(chunks(base, 50)) + list(chunks(extra, 50))
+    batches = list(chunks(base, 50)) + list(chunks(extra, 50)) + list(chunks(sorted(later), 50)) + list(chunks(sorted(latest), 50))
     for i, batch in enumerate(batches):
         pages = {}
         for data in query_all(EN, {"titles": "|".join(batch), "prop": "revisions|pageimages|pageprops",
@@ -279,8 +282,8 @@ def build(records, ents, labels, out):
             i, n = f"{base}-{n}", n + 1
         ids.add(i)
         maker = maker_of(r, e, labels)
-        country = next((labels[q] for q in claim_ids(e, "P495")[:1] if q in labels), None)
-        country = {"United States of America": "United States", "People's Republic of China": "China"}.get(country, country)
+        country = regions.normalise(r.get("origin")) or regions.normalise(
+            next((labels[q] for q in claim_ids(e, "P495")[:1] if q in labels), None))
         img = next((images[f] for f in r["files"] if f in images), None)
         items.append({"id": i, "title": t, "cat": r["cat"], "maker": maker, "r": r, "img": img,
                       "country": country, "p": e.get("n", 0) * 1000 + min(999, r["length"] // 200)})
@@ -296,7 +299,9 @@ def build(records, ents, labels, out):
         if it["maker"]:
             it["maker"] = canon[slugify(it["maker"]) or it["maker"]]
 
-    for sub in ("index", "detail"):
+    regions.fill_countries(items)
+
+    for sub in ("index", "detail", "interest"):
         shutil.rmtree(os.path.join(out, sub), ignore_errors=True)
 
     def dump(rel, obj):
@@ -311,8 +316,9 @@ def build(records, ents, labels, out):
         index, shards = [], {}
         for n, it in enumerate(group):
             r, s = it["r"], n // SHARD
+            it["shard"] = s
             index.append({"id": it["id"], "n": it["title"], "m": it["maker"], "y": r["y"], "e": r["e"],
-                          "t": r["type"], "img": it["img"]["url"] if it["img"] else None, "s": s, "p": it["p"]})
+                          "t": r["type"], "o": it["country"], "img": it["img"]["url"] if it["img"] else None, "s": s, "p": it["p"]})
             shards.setdefault(s, {})[it["id"]] = {
                 "summary": r["summary"], "specs": r["specs"], "image": it["img"],
                 "source": {"title": it["title"], "url": "https://en.wikipedia.org/wiki/" +
@@ -342,8 +348,10 @@ def build(records, ents, labels, out):
         m["slug"] = slug
         m["categories"] = [c for c in CATS if c in m["categories"]]
     dump("makers.json", mlist)
+    regions.write_home(items, CATS, dump)
     dump("manifest.json", {"generatedAt": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"),
                            "total": len(items), "categories": summary_cats, "makers": len(mlist)})
+    regions.write_interest(items, CATS, ents, dump)
 
 
 def main():
@@ -362,8 +370,18 @@ def main():
                 keep[t] = found[t]
         found = keep
     add_types(found)
+    later = set()
+    for title, hints in discover_new(args.sample and 5).items():
+        if title not in found:
+            later.add(title)
+        found.setdefault(title, set()).update(hints)
+    latest = set()
+    for title, hints in discover_missiles(args.sample).items():
+        if title not in found:
+            latest.add(title)
+        found.setdefault(title, set()).update(hints)
     log(f"candidates: {len(found)}")
-    records = fetch_pages(found)
+    records = fetch_pages(found, frozenset(later), frozenset(latest))
     ents, labels = wikidata(records)
     build(records, ents, labels, os.path.abspath(args.out))
     log(f"done. requests: {stats}")

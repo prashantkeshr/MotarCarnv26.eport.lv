@@ -35,7 +35,8 @@ def call(endpoint, params):
             return json.load(f)
 
     global _interval, _last, _ok
-    body = urllib.parse.urlencode(dict(params, maxlag="5")).encode()
+    # Wikidata counts query-service lag into maxlag, which stalls plain reads for long stretches
+    body = urllib.parse.urlencode(dict(params, maxlag="12" if endpoint == WD else "5")).encode()
     attempt = lagged = 0
     while attempt < 20:
         wait = _last + _interval - time.time()

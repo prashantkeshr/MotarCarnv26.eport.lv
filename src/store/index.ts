@@ -8,6 +8,8 @@ interface AppState {
   toggleGarage: (ref: Ref) => void
   toggleBench: (ref: Ref) => void
   clearBench: () => void
+  region: string | null // null: detect; 'global': no preference
+  setRegion: (region: string | null) => void
   compareList: CompareVehicle[]
   favorites: string[]
   selectedMarket: string
@@ -67,6 +69,9 @@ export const useAppStore = create<AppState>((set, get) => ({
     persist('motoryx_bench', next)
     set({ bench: next })
   },
+
+  region: load<string | null>('motoryx_region', null),
+  setRegion: (region) => { persist('motoryx_region', region); set({ region }) },
 
   clearBench: () => { persist('motoryx_bench', []); set({ bench: [] }) },
 

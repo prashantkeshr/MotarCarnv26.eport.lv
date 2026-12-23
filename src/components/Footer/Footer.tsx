@@ -10,7 +10,7 @@ export default function Footer() {
           <Link to="/cars">India price guide</Link><Link to="/cars/compare">Compare India cars</Link><Link to="/finder">Car finder</Link><Link to="/calculators">Calculators</Link><Link to="/guides">Guides</Link>
         </nav>
         <p>Encyclopedia text and specifications come from Wikipedia (CC BY-SA 4.0); photos from Wikimedia Commons, credited on each vehicle page.</p>
-        <p>© {new Date().getFullYear()} MOTORYX, part of Dhurta.org</p>
+        <p>© {new Date().getFullYear()} MOTORX, part of Dhurta.org</p>
       </div>
     </footer>
   )

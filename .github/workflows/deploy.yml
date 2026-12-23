@@ -1,4 +1,4 @@
-name: Deploy MOTORYX to GitHub Pages
+name: Deploy MOTORX to GitHub Pages
 
 on:
   push:
