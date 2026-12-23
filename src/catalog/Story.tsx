@@ -22,30 +22,46 @@ export function parseSections(text: string): Section[] {
     .flatMap(g => g.filter((s, i) => !SKIP.test(s.title) && (s.paragraphs.length || i === 0)))
 }
 
-async function load(title: string): Promise<Section[]> {
+// an amount of money next to words about buying one unit; programme and contract totals are not a price
+const MONEY = /(US\$|A\$|C\$|HK\$|\$|€|£|¥|₹|Rs\.? ?)\s?\d|\b\d[\d,.]*\s?(million |billion |lakh |crore )?(dollars|euros|pounds|rupees|yen|yuan)\b/i
+const PRICE = /\b(unit (cost|price)|list price|base price|starting price|starting (at|from)|priced?|MSRP|retail(ed|s)? (for|at)|sold (new )?for|sells? for|costs? (about|around|approximately|roughly|under|over|each)|per (aircraft|unit|vehicle|missile|copy))\b/i
+const NOT_UNIT = /\b(program(me)?|development|contract|order worth|deal|invest\w*|revenue|fund\w*|budget|lawsuit|fine[ds]?|auction\w*|shares?|overhaul\w*|upgrade\w*|retrofit\w*|switch|not sufficient|instead)\b/i
+
+/** Up to three sentences from the article that state what one unit cost, quoted as written. */
+export function priceMentions(text: string) {
+  const sentences = text.split('\n').filter(l => !l.startsWith('=')).flatMap(l => l.split(/(?<=[.!?])\s+(?=[A-Z])/))
+  return sentences
+    .map(s => s.trim())
+    .filter(s => s.length < 320 && MONEY.test(s) && PRICE.test(s) && !NOT_UNIT.test(s))
+    .slice(0, 3)
+}
+
+async function load(title: string): Promise<{ sections: Section[]; prices: string[] }> {
   const query = new URLSearchParams({
     action: 'query', format: 'json', formatversion: '2', origin: '*', redirects: '1', titles: title,
     prop: 'extracts', explaintext: '1', exsectionformat: 'wiki',
   })
   const res = await fetch(`https://en.wikipedia.org/w/api.php?${query}`)
   if (!res.ok) throw new Error(String(res.status))
-  return parseSections((await res.json()).query?.pages?.[0]?.extract ?? '')
+  const text: string = (await res.json()).query?.pages?.[0]?.extract ?? ''
+  return { sections: parseSections(text), prices: priceMentions(text) }
 }
 
-export default function Story({ title, url }: { title: string; url: string }) {
-  const [state, setState] = useState<{ title: string; sections?: Section[]; failed?: boolean }>({ title })
+export default function Story({ title, url, unitCost }: { title: string; url: string; unitCost?: string }) {
+  const [state, setState] = useState<{ title: string; sections?: Section[]; prices?: string[]; failed?: boolean }>({ title })
 
   useEffect(() => {
     let live = true
     load(title).then(
-      sections => { if (live) setState({ title, sections }) },
+      article => { if (live) setState({ title, ...article }) },
       () => { if (live) setState({ title, failed: true }) },
     )
     return () => { live = false }
   }, [title])
 
-  const { sections, failed } = state.title === title ? state : { sections: undefined, failed: false }
-  if (sections && !sections.length) return null
+  const { sections, prices = [], failed } = state.title === title ? state : { sections: undefined, prices: [], failed: false }
+  const stated = unitCost?.replace(/-->/g, '').trim()
+  if (sections && !sections.length && !stated) return null
 
   const chapters: Section[][] = []
   for (const s of sections ?? []) {
@@ -54,6 +70,17 @@ export default function Story({ title, url }: { title: string; url: string }) {
   }
 
   return (
+    <>
+    {(stated || prices.length > 0) && (
+      <section className="block">
+        <div className="block-head"><h2 className="h2">Price and cost</h2><span className="muted mono">For reference only</span></div>
+        <div className="story">
+          {stated && <p><b>Stated unit cost:</b> {stated}</p>}
+          {prices.map(p => <p key={p}>“{p}”</p>)}
+          <p className="credit">Quoted from the Wikipedia article. Figures may be old, for one market or one version. Actual cost may vary; ask the maker or a dealer for a current quote.</p>
+        </div>
+      </section>
+    )}
     <section className="block">
       <div className="block-head"><h2 className="h2">The full story</h2><a href={url} target="_blank" rel="noreferrer">Source →</a></div>
       {failed ? <p className="muted">The article could not be loaded. Use the source link.</p>
@@ -74,5 +101,6 @@ export default function Story({ title, url }: { title: string; url: string }) {
           </div>
         )}
     </section>
+    </>
   )
 }

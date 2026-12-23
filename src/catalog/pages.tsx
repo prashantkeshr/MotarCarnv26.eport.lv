@@ -233,7 +233,7 @@ export function Item() {
             </div>
           )}
         </section>
-        <Story title={detail.source.title} url={detail.source.url} />
+        <Story title={detail.source.title} url={detail.source.url} unitCost={detail.specs.find(s => s.label === 'Unit cost')?.value} />
         {related.length > 0 && (
           <section className="block">
             <div className="block-head"><h2 className="h2">Related</h2></div>
