@@ -1,14 +1,17 @@
-import { Link, NavLink } from 'react-router-dom'
+import { Link, NavLink, useLocation } from 'react-router-dom'
 import { GitCompare, Heart, Search } from 'lucide-react'
 import { useAppStore } from '../../store'
 import { COUNTRIES, detectCountry } from '../../catalog/region'
+import { CATEGORIES } from '../../catalog/api'
 
 const NAV = [
   ['/explore/cars', 'Cars'], ['/explore/motorcycles', 'Motorcycles'], ['/explore/trucks', 'Trucks'],
   ['/explore/construction', 'Construction'], ['/explore/agriculture', 'Agriculture'], ['/explore/mining', 'Mining'],
   ['/explore/airliners', 'Airliners'], ['/explore/private', 'Private jets'], ['/explore/military-aircraft', 'Military air'],
-  ['/explore/helicopters', 'Helicopters'], ['/explore/drones', 'Drones'], ['/explore/missiles', 'Missiles'], ['/showcase', 'Showcase'], ['/makers', 'Makers'], ['/cars', 'India prices'],
+  ['/explore/helicopters', 'Helicopters'],
 ]
+
+const EXTRA = [['/showcase', 'Showcase'], ['/makers', 'Makers'], ['/cars', 'India prices']]
 
 export default function Header() {
   const bench = useAppStore(s => s.bench.length)
@@ -16,13 +19,24 @@ export default function Header() {
   const region = useAppStore(s => s.region)
   const setRegion = useAppStore(s => s.setRegion)
   const detected = detectCountry()
+  const { pathname } = useLocation()
   return (
     <header className="topbar">
       <div className="wrap">
         <Link to="/" className="brandmark" aria-label="MOTORX home">MOTOR<i>X</i></Link>
-        <nav className="topnav" aria-label="Primary">
-          {NAV.map(([to, label]) => <NavLink key={to} to={to} end={to === '/cars'}>{label}</NavLink>)}
-        </nav>
+        <div className="navrow">
+          <nav className="topnav" aria-label="Primary">
+            {NAV.map(([to, label]) => <NavLink key={to} to={to}>{label}</NavLink>)}
+          </nav>
+          {/* keyed by path so the panel closes after a choice */}
+          <details className="more" key={pathname}>
+            <summary>More</summary>
+            <div>
+              {CATEGORIES.map(c => <NavLink key={c.id} to={`/explore/${c.id}`}>{c.label}</NavLink>)}
+              {EXTRA.map(([to, label]) => <NavLink key={to} to={to} end>{label}</NavLink>)}
+            </div>
+          </details>
+        </div>
         <div className="topactions">
           <select className="regionpick" aria-label="Your country" value={region ?? ''} onChange={e => setRegion(e.target.value || null)}>
             <option value="">{detected ? `Auto: ${detected}` : 'Auto'}</option>

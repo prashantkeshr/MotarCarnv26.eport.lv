@@ -27,11 +27,13 @@ export function Home() {
   const { data: interest } = useData(`interest:${lang}`, () => loadInterest(lang))
   const top = (c: CategoryId) => data?.home.top[c] ?? []
   const local = country ? data?.home.local[country] : undefined
+  const feature = CATEGORIES.flatMap(c => local?.[c.id]?.[0] ?? [])[0] ?? top('cars')[0]
 
   return (
     <main className="page">
       <section className="hero">
-        <div className="wrap">
+        <div className="wrap hero-split">
+          <div>
           <p className="kicker">The vehicle encyclopedia</p>
           <h1 className="display">Every machine <em>that moves</em></h1>
           <form className="bigsearch" onSubmit={e => { e.preventDefault(); navigate(`/search?q=${encodeURIComponent(q)}`) }}>
@@ -46,6 +48,8 @@ export function Home() {
               <div><b>{data.manifest.categories.filter(c => c.count > 0).length}</b><span>Categories</span></div>
             </div>
           )}
+          </div>
+          {feature && <div className="hero-feature"><VCard key={feature.id} e={feature} /></div>}
         </div>
       </section>
       <div className="hazard" />
